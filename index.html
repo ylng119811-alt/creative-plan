@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 驱动的海外投放创意生产方案（中重度手游）</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #1a1d27;
+  --bg3: #222636;
+  --border: #2e3347;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --accent: #6366f1;
+  --accent2: #8b5cf6;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --pink: #ec4899;
+  --phase1: #6366f1;
+  --phase2: #06b6d4;
+  --phase3: #10b981;
+  --phase4: #f59e0b;
+  --sidebar-w: 260px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── Sidebar ── */
+#sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 100;
+  padding: 0 0 40px;
+}
+#sidebar .logo {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+#sidebar .logo h2 {
+  font-size: 13px; font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+#sidebar .logo p { font-size: 11px; color: var(--text2); margin-top: 4px; }
+#sidebar nav a {
+  display: block; padding: 8px 20px;
+  color: var(--text2); text-decoration: none;
+  font-size: 13px; transition: all .2s;
+  border-left: 2px solid transparent;
+}
+#sidebar nav a:hover, #sidebar nav a.active {
+  color: var(--text);
+  background: rgba(99,102,241,.1);
+  border-left-color: var(--accent);
+}
+#sidebar nav .nav-group { margin-top: 6px; }
+#sidebar nav .nav-label {
+  padding: 10px 20px 4px;
+  font-size: 11px; font-weight: 600;
+  color: var(--text2); text-transform: uppercase;
+  letter-spacing: .8px;
+}
+#sidebar nav .sub { padding-left: 32px; font-size: 12px; }
+
+/* ── Main ── */
+#main {
+  margin-left: var(--sidebar-w);
+  padding: 0 0 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, #1a1d27 0%, #0f1117 50%, #1a1020 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 60px 50px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(99,102,241,.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .badge {
+  display: inline-block; padding: 4px 12px;
+  background: rgba(99,102,241,.15);
+  border: 1px solid rgba(99,102,241,.3);
+  border-radius: 20px; color: var(--accent);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .5px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 32px; font-weight: 800;
+  line-height: 1.3; margin-bottom: 16px;
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: var(--text2); max-width: 620px; font-size: 15px; line-height: 1.8; }
+.hero .tags { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .tag {
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 12px; font-weight: 500;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2);
+}
+
+/* ── Section ── */
+.section {
+  padding: 48px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px;
+}
+.phase-badge {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  font-size: 20px; font-weight: 800; flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 22px; font-weight: 700; color: var(--text);
+}
+.section-header .subtitle { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+h3 {
+  font-size: 16px; font-weight: 700;
+  margin: 32px 0 14px; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+h3::before {
+  content: '';
+  display: inline-block; width: 4px; height: 16px;
+  border-radius: 2px; background: var(--accent);
+}
+h4 {
+  font-size: 14px; font-weight: 600;
+  color: var(--text2); margin: 20px 0 10px;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+p { color: var(--text2); margin-bottom: 12px; }
+strong { color: var(--text); font-weight: 600; }
+
+/* ── Flow Chart ── */
+.flow {
+  display: flex; align-items: center;
+  gap: 0; margin: 24px 0; flex-wrap: wrap;
+}
+.flow-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 18px;
+  text-align: center; min-width: 110px;
+}
+.flow-item .label { font-size: 13px; font-weight: 600; color: var(--text); }
+.flow-item .sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.flow-arrow {
+  color: var(--text2); font-size: 18px;
+  padding: 0 6px; flex-shrink: 0;
+}
+.flow-group {
+  display: flex; flex-direction: column;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 16px;
+  min-width: 120px;
+}
+.flow-group .g-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.flow-group .g-item { font-size: 12px; color: var(--text2); padding: 2px 0; }
+
+/* ── Table ── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: var(--bg3); color: var(--text);
+  font-size: 13px; font-weight: 600;
+  padding: 12px 16px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 11px 16px; font-size: 13px;
+  color: var(--text2); border-bottom: 1px solid var(--border);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,.02); }
+.badge-pos { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; background:rgba(16,185,129,.15); color:var(--green); }
+.badge-neg { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; background:rgba(239,68,68,.15); color:var(--red); }
+.badge-neu { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; background:rgba(148,163,184,.1); color:var(--text2); }
+
+/* ── Code Block ── */
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  margin: 16px 0;
+}
+.code-block .code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+}
+.code-block .code-lang { font-size: 12px; color: var(--text2); font-weight: 500; }
+.code-block pre {
+  padding: 16px 20px; overflow-x: auto;
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
+  font-size: 12.5px; line-height: 1.7;
+  color: #c9d1d9;
+}
+.code-block .c { color: #8b949e; }
+.code-block .s { color: #a5d6ff; }
+.code-block .k { color: #ff7b72; }
+.code-block .n { color: #d2a8ff; }
+
+/* ── Cards ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 16px; margin: 16px 0; }
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .card-icon { font-size: 24px; margin-bottom: 10px; }
+.card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+.card p { font-size: 13px; color: var(--text2); margin: 0; }
+
+/* ── Pain Points ── */
+.pain-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.pain-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  border-left: 3px solid var(--red);
+}
+.pain-item .p-icon { font-size: 18px; flex-shrink: 0; }
+.pain-item .p-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.pain-item .p-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── Template Cards ── */
+.template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.tmpl-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; overflow: hidden;
+}
+.tmpl-card .tmpl-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.tmpl-card .tmpl-tag {
+  padding: 3px 10px; border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .5px;
+}
+.tmpl-card h4 { font-size: 14px; color: var(--text); margin: 0; text-transform: none; letter-spacing: 0; }
+.tmpl-card .tmpl-flow {
+  display: flex; align-items: center; gap: 4px;
+  flex-wrap: wrap; margin: 10px 0;
+}
+.tmpl-card .step {
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 10px;
+  font-size: 11px; color: var(--text2);
+}
+.tmpl-card .arrow { color: var(--text2); font-size: 12px; }
+.tmpl-card .tmpl-note { font-size: 12px; color: var(--text2); margin-top: 8px; }
+
+/* ── Phase Blocks ── */
+.phase-block {
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  margin-bottom: 20px;
+}
+.phase-block .ph-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px;
+}
+.phase-block .ph-header h4 { font-size: 14px; font-weight: 700; color: var(--text); margin: 0; text-transform: none; letter-spacing: 0; }
+.phase-block .ph-header span { font-size: 12px; color: var(--text2); margin-left: auto; }
+.phase-block .ph-body { padding: 16px 20px; }
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text2);
+}
+.checklist li::before {
+  content: '○'; color: var(--text2);
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ── Matrix ── */
+.matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.matrix-item {
+  border-radius: 10px; padding: 16px;
+  border: 1px solid var(--border);
+}
+.matrix-item .m-header { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.matrix-item .m-badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.matrix-item p { font-size: 13px; color: var(--text2); margin: 0; }
+
+/* ── Timeline Viz ── */
+.heatmap-box {
+  background: #0d1117; border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px;
+  margin: 16px 0; font-family: "JetBrains Mono", monospace;
+}
+.hm-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.hm-label { font-size: 11px; color: var(--text2); width: 80px; flex-shrink: 0; text-align: right; }
+.hm-bar { flex: 1; display: flex; align-items: center; }
+.hm-seg { height: 28px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
+.hm-full { background: rgba(99,102,241,.6); }
+.hm-mid { background: rgba(99,102,241,.3); }
+.hm-low { background: rgba(99,102,241,.1); }
+.hm-warn { background: rgba(239,68,68,.3); color: var(--red); font-size: 12px; }
+.hm-seg-label { font-size: 11px; color: var(--text2); }
+
+/* ── Variant Box ── */
+.variant-box { margin: 16px 0; }
+.variant-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.v-label { font-size: 12px; color: var(--text2); width: 80px; flex-shrink: 0; }
+.v-slots { display: flex; gap: 6px; align-items: center; flex: 1; }
+.v-slot {
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 600; text-align: center;
+  min-width: 60px;
+}
+.v-slot.active { background: rgba(99,102,241,.2); border: 1px solid rgba(99,102,241,.5); color: var(--accent); }
+.v-slot.changed { background: rgba(16,185,129,.2); border: 1px solid rgba(16,185,129,.5); color: var(--green); }
+.v-slot.neutral { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); }
+.v-arrow { color: var(--text2); }
+.v-note { font-size: 11px; color: var(--text2); margin-left: 8px; }
+
+/* ── Tools Grid ── */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 12px; margin: 16px 0; }
+.tool-item {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.tool-item .t-cat { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; }
+.tool-item .t-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom:4px; }
+.tool-item .t-desc { font-size: 11px; color: var(--text2); }
+
+/* ── Brief Template ── */
+.brief-box {
+  background: #0d1117; border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 24px; margin: 16px 0;
+  font-size: 13px; line-height: 1.9;
+}
+.brief-box .b-title {
+  font-size: 14px; font-weight: 700; color: var(--accent);
+  border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+}
+.brief-row { display: flex; gap: 16px; margin-bottom: 6px; }
+.brief-key { color: var(--text2); width: 90px; flex-shrink: 0; font-size: 12px; }
+.brief-val { color: var(--text); font-size: 13px; }
+.brief-section { margin-top: 14px; }
+.brief-section-title { font-size: 12px; font-weight: 700; color: var(--yellow); margin-bottom: 6px; }
+.brief-section ul { list-style: none; }
+.brief-section ul li { color: var(--text2); font-size: 12px; padding: 2px 0; }
+.brief-section ul li::before { content: '· '; color: var(--accent); }
+
+/* ── Caution Box ── */
+.caution-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+.caution-item {
+  display: flex; gap: 14px; padding: 14px 16px;
+  border-radius: 10px; border: 1px solid var(--border);
+}
+.caution-item.warn { border-left: 3px solid var(--yellow); background: rgba(245,158,11,.04); }
+.caution-item.info { border-left: 3px solid var(--blue); background: rgba(59,130,246,.04); }
+.caution-item .ci-icon { font-size: 18px; flex-shrink: 0; }
+.caution-item h4 { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 4px; text-transform:none; letter-spacing:0; }
+.caution-item p { font-size: 12px; margin: 0; }
+
+/* ── Summary Flow ── */
+.summary-flow { display: flex; flex-direction: column; gap: 0; margin: 24px 0; max-width: 480px; }
+.sf-item {
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.sf-line { display: flex; flex-direction: column; align-items: center; }
+.sf-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex-shrink:0; margin-top: 4px; }
+.sf-bar { width: 2px; flex: 1; min-height: 30px; background: linear-gradient(var(--accent), transparent); }
+.sf-item:last-child .sf-bar { display: none; }
+.sf-content { padding-bottom: 20px; }
+.sf-content h4 { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 4px; text-transform:none; letter-spacing:0; }
+.sf-content p { font-size: 12px; color: var(--text2); margin: 0; }
+
+/* ── Team Diagram ── */
+.team-diagram { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; margin: 20px 0; }
+.team-node {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px;
+}
+.team-node h4 { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 8px; text-transform:none; letter-spacing:0; }
+.team-node ul { list-style: none; }
+.team-node ul li { font-size: 12px; color: var(--text2); padding: 2px 0; }
+.team-node ul li::before { content: '· '; color: var(--accent); }
+.team-center { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.team-center-node {
+  background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.3);
+  border-radius: 12px; padding: 14px 18px; text-align: center;
+}
+.team-center-node h4 { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 6px; text-transform:none; letter-spacing:0; }
+.team-center-node ul { list-style: none; }
+.team-center-node ul li { font-size: 11px; color: var(--text2); padding: 1px 0; }
+.team-bottom { grid-column: 1/-1; display: flex; justify-content: center; }
+.team-bottom .team-node { max-width: 280px; }
+
+/* ── Tags Label ── */
+.label-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.lbl {
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 12px; border: 1px solid;
+}
+.lbl-battle { background: rgba(239,68,68,.1); border-color: rgba(239,68,68,.3); color: #fca5a5; }
+.lbl-char   { background: rgba(139,92,246,.1); border-color: rgba(139,92,246,.3); color: #c4b5fd; }
+.lbl-city   { background: rgba(59,130,246,.1); border-color: rgba(59,130,246,.3); color: #93c5fd; }
+.lbl-story  { background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.3); color: #fcd34d; }
+.lbl-reward { background: rgba(16,185,129,.1); border-color: rgba(16,185,129,.3); color: #6ee7b7; }
+.lbl-social { background: rgba(6,182,212,.1); border-color: rgba(6,182,212,.3); color: #67e8f9; }
+.lbl-cta    { background: rgba(236,72,153,.1); border-color: rgba(236,72,153,.3); color: #f9a8d4; }
+.lbl-style  { background: rgba(148,163,184,.1); border-color: rgba(148,163,184,.3); color: #cbd5e1; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3e4460; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { display: none; }
+  .section { padding: 32px 20px; }
+  .hero { padding: 40px 20px 32px; }
+  .template-grid { grid-template-columns: 1fr; }
+  .team-diagram { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!-- SIDEBAR PLACEHOLDER -->
+<div id="sidebar">
+  <div class="logo">
+    <h2>创意生产方案</h2>
+    <p>AI 驱动 · 中重度手游 · 海外投放</p>
+  </div>
+  <nav>
+    <div class="nav-group">
+      <div class="nav-label">总览</div>
+      <a href="#overview">一、方案概述</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">四大阶段</div>
+      <a href="#decomp">二、素材拆解层</a>
+      <a href="#decomp" class="sub">· 素材采集与入库</a>
+      <a href="#decomp" class="sub">· AI 语义切分</a>
+      <a href="#analysis">三、数据分析层</a>
+      <a href="#analysis" class="sub">· 共现分析</a>
+      <a href="#analysis" class="sub">· 结构序列分析</a>
+      <a href="#analysis" class="sub">· 完播率交叉分析</a>
+      <a href="#production">四、创意生产层</a>
+      <a href="#production" class="sub">· Brief 生成</a>
+      <a href="#production" class="sub">· 素材组装</a>
+      <a href="#production" class="sub">· AIGC 辅助</a>
+      <a href="#validation">五、验证与迭代层</a>
+      <a href="#validation" class="sub">· A/B 测试框架</a>
+      <a href="#validation" class="sub">· 数据回收闭环</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">落地</div>
+      <a href="#roadmap">六、落地路线图</a>
+      <a href="#notes">七、关键注意事项</a>
+      <a href="#summary">八、总结</a>
+    </div>
+  </nav>
+</div>
+<div id="main">
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">AI-DRIVEN CREATIVE PRODUCTION</div>
+  <h1>AI 驱动的海外投放<br>创意生产方案</h1>
+  <p>基于 AI 语义分割与片段级分析方法，构建从素材拆解、规律提炼到创意生产的标准化工作流，适用于 SLG / RPG / MMO / ARPG 等中重度手游的海外广告投放场景。</p>
+  <div class="tags">
+    <span class="tag">中重度手游</span>
+    <span class="tag">海外投放</span>
+    <span class="tag">4 大阶段</span>
+    <span class="tag">7 个模块</span>
+    <span class="tag">CLIP / BLIP</span>
+    <span class="tag">结构化 A/B 测试</span>
+  </div>
+</div>
+<!-- SECTION 1: OVERVIEW -->
+<div class="section" id="overview">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(99,102,241,.15);color:var(--accent)">一</div>
+    <div>
+      <h2>方案概述</h2>
+      <div class="subtitle">背景痛点 · 核心思路 · 整体框架</div>
+    </div>
+  </div>
+  <h3>背景与痛点</h3>
+  <div class="pain-list">
+    <div class="pain-item">
+      <div class="p-icon">🔍</div>
+      <div>
+        <div class="p-title">素材分析粒度粗</div>
+        <div class="p-desc">只能以整条素材为单位评估 CTR / ROAS，无法定位"哪一段"有效</div>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="p-icon">🎯</div>
+      <div>
+        <div class="p-title">优化依赖经验</div>
+        <div class="p-desc">创意调整靠剪辑师直觉，缺乏数据支撑的结构化反馈</div>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="p-icon">📊</div>
+      <div>
+        <div class="p-title">竞品分析停留在感性层面</div>
+        <div class="p-desc">看了竞品素材觉得"不错"，但无法提炼出可复用的结构规律</div>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="p-icon">🧪</div>
+      <div>
+        <div class="p-title">变体测试效率低</div>
+        <div class="p-desc">A/B 测试缺乏方向性，测试成本高但产出不可控</div>
+      </div>
+    </div>
+    <div class="pain-item">
+      <div class="p-icon">🧠</div>
+      <div>
+        <div class="p-title">团队知识难以沉淀</div>
+        <div class="p-desc">经验在个人头脑中，新人入职需要很长时间上手</div>
+      </div>
+    </div>
+  </div>
+  <h3>核心思路</h3>
+  <p style="color:var(--text);font-size:15px;font-weight:600;margin-bottom:20px">将素材从「整体」拆解到「片段」，用 AI 做语义标注，用数据做表现归因，用结论驱动创意生产。</p>
+  <div class="flow" style="justify-content:center;gap:4px">
+    <div class="flow-item"><div class="label">素材输入</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(99,102,241,.4)">
+      <div class="g-title" style="color:var(--phase1)">拆解层</div>
+      <div class="g-item">语义切分</div>
+      <div class="g-item">标签标注</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(6,182,212,.4)">
+      <div class="g-title" style="color:var(--phase2)">分析层</div>
+      <div class="g-item">共性提炼</div>
+      <div class="g-item">结构归因</div>
+      <div class="g-item">可视化</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(16,185,129,.4)">
+      <div class="g-title" style="color:var(--phase3)">生产层</div>
+      <div class="g-item">创意生产</div>
+      <div class="g-item">变体生成</div>
+      <div class="g-item">素材组装</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(245,158,11,.4)">
+      <div class="g-title" style="color:var(--phase4)">验证层</div>
+      <div class="g-item">A/B测试</div>
+      <div class="g-item">数据回收</div>
+      <div class="g-item">迭代优化</div>
+    </div>
+  </div>
+</div>
+<!-- END SECTION 1 -->
+
+<!-- SECTION 2: DECOMPOSITION -->
+<div class="section" id="decomp">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(99,102,241,.15);color:var(--phase1)">二</div>
+    <div>
+      <h2>阶段一：素材拆解层 <span style="font-size:14px;color:var(--text2);font-weight:400">Decomposition</span></h2>
+      <div class="subtitle">素材采集入库 · AI 语义切分 · 标签体系 · 输出格式</div>
+    </div>
+  </div>
+
+  <h3>素材采集与入库</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🗂️</div>
+      <h4>自有素材</h4>
+      <p>从 Meta / Google / TikTok / AppLovin 导出全量素材及表现数据。按 <strong>Top 20%（高表现）/ 中位 / Bottom 20%（低表现）</strong> 三级分层。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h4>竞品素材</h4>
+      <p>通过 AppGrowing / SocialPeta / BigSpy / Meta Ad Library 抓取。以<strong>投放天数、展示量级、多地区复投</strong>作为间接质量信号。</p>
+    </div>
+  </div>
+
+  <h4>素材库目录结构</h4>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">目录结构</span></div>
+    <pre>/creative_library
+├── /own_assets            <span class="c"># 自有素材</span>
+│   ├── /high_performers   <span class="c"># 高表现素材 (Top 20%)</span>
+│   ├── /baseline          <span class="c"># 基准素材</span>
+│   └── /low_performers    <span class="c"># 低表现素材 (Bottom 20%)</span>
+├── /competitor_assets     <span class="c"># 竞品素材</span>
+│   ├── /by_product        <span class="c"># 按产品分类</span>
+│   └── /by_theme          <span class="c"># 按主题分类</span>
+└── /segments              <span class="c"># 切分后的片段库</span>
+    ├── /clips             <span class="c"># 视频片段文件</span>
+    └── /metadata          <span class="c"># 标注数据 (CSV/JSON)</span></pre>
+  </div>
+
+  <h3>AI 语义切分</h3>
+  <div class="flow" style="gap:4px;flex-wrap:wrap">
+    <div class="flow-item"><div class="label">原始视频</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">帧抽样</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">语义向量编码</div><div class="sub">CLIP / BLIP-2</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">相似度计算</div><div class="sub">相邻帧对比</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">阈值判定边界</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">片段输出</div></div>
+  </div>
+
+  <h4>中重度手游推荐参数</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>参数</th><th>推荐值</th><th>说明</th></tr>
+      <tr><td>帧抽样率</td><td><strong style="color:var(--green)">5~8 fps</strong></td><td>中重度素材节奏较慢，5fps 通常够用；CG 混剪类可提升至 8fps</td></tr>
+      <tr><td>相似度阈值</td><td><strong style="color:var(--green)">0.85~0.90</strong></td><td>越低越敏感，片段越多；建议从 0.88 开始调试</td></tr>
+      <tr><td>最小片段时长</td><td><strong style="color:var(--green)">2~3 秒</strong></td><td>中重度素材单镜头通常较长，避免碎片化</td></tr>
+      <tr><td>后处理合并</td><td><strong style="color:var(--green)">开启</strong></td><td>将时长 &lt; 最小值 且语义相近的相邻片段自动合并</td></tr>
+    </table>
+  </div>
+
+  <h3>语义标签体系（中重度手游专用）</h3>
+  <p>覆盖 8 大类别，共 40+ 标签，用于片段语义标注、聚类与变体测试归因：</p>
+  <div class="label-group">
+    <span class="lbl lbl-battle">⚔️ 战斗与技能</span>
+    <span class="lbl lbl-char">🦸 角色与养成</span>
+    <span class="lbl lbl-city">🏰 城建与策略</span>
+    <span class="lbl lbl-story">📖 剧情与叙事</span>
+    <span class="lbl lbl-reward">🏆 奖励与成就</span>
+    <span class="lbl lbl-social">👥 社交与多人</span>
+    <span class="lbl lbl-cta">📣 广告引导 CTA</span>
+    <span class="lbl lbl-style">🎨 画面风格</span>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python · text_prompts</span></div>
+    <pre><span class="n">text_prompts</span> = [
+    <span class="c"># ── 战斗与技能 ──────────────────────────────</span>
+    <span class="s">"an epic battle scene"</span>,          <span class="s">"a hero using a powerful skill"</span>,
+    <span class="s">"troops marching on a battlefield"</span>,<span class="s">"a boss fight with special effects"</span>,
+    <span class="s">"PvP combat between two players"</span>,  <span class="s">"a massive army clash"</span>,
+
+    <span class="c"># ── 角色与养成 ──────────────────────────────</span>
+    <span class="s">"a hero character showcase"</span>,       <span class="s">"character selection screen"</span>,
+    <span class="s">"equipping a legendary weapon"</span>,    <span class="s">"a gacha or summoning animation"</span>,
+    <span class="s">"a rare SSR character revealed"</span>,
+
+    <span class="c"># ── 城建与策略 ──────────────────────────────</span>
+    <span class="s">"building a castle or base"</span>,       <span class="s">"upgrading a building"</span>,
+    <span class="s">"a world map with territories"</span>,    <span class="s">"alliance war on the map"</span>,
+    <span class="s">"strategic planning or troop formation"</span>,
+
+    <span class="c"># ── 剧情与叙事 ──────────────────────────────</span>
+    <span class="s">"a cinematic cutscene"</span>,            <span class="s">"a character dialogue scene"</span>,
+    <span class="s">"an emotional story moment"</span>,       <span class="s">"a villain appearing"</span>,
+    <span class="s">"a narrator introducing the world"</span>,
+
+    <span class="c"># ── 奖励与成就 ──────────────────────────────</span>
+    <span class="s">"opening a treasure chest"</span>,        <span class="s">"gold coins and gems reward"</span>,
+    <span class="s">"reward explosion effect"</span>,         <span class="s">"achievement unlocked popup"</span>,
+
+    <span class="c"># ── 广告引导 CTA ────────────────────────────</span>
+    <span class="s">"play now call to action"</span>,         <span class="s">"download now button"</span>,
+    <span class="s">"before and after power comparison"</span>,<span class="s">"game advertisement transition"</span>,
+    <span class="s">"limited time event promotion"</span>,
+
+    <span class="c"># ── 画面风格 ────────────────────────────────</span>
+    <span class="s">"3D realistic game graphics"</span>,      <span class="s">"anime style character art"</span>,
+    <span class="s">"dark fantasy atmosphere"</span>,         <span class="s">"open world exploration"</span>,
+]</pre>
+  </div>
+
+  <h3>切分输出格式</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>source_video</th><th>segment_id</th><th>start</th><th>end</th><th>dur.</th><th>primary_label</th><th>top_keywords</th><th>tier</th></tr>
+      <tr>
+        <td>ad_slg_032.mp4</td><td>clip_001</td><td>0</td><td>4.2</td><td>4.2s</td>
+        <td><span class="lbl lbl-story" style="font-size:11px">cinematic_cutscene</span></td>
+        <td style="font-size:11px;color:var(--text2)">cinematic(0.41); dark fantasy(0.35); narrator(0.32)</td>
+        <td><span class="badge-pos">high</span></td>
+      </tr>
+      <tr>
+        <td>ad_slg_032.mp4</td><td>clip_002</td><td>4.2</td><td>9.8</td><td>5.6s</td>
+        <td><span class="lbl lbl-battle" style="font-size:11px">epic_battle</span></td>
+        <td style="font-size:11px;color:var(--text2)">epic battle(0.52); troops(0.38); army clash(0.35)</td>
+        <td><span class="badge-pos">high</span></td>
+      </tr>
+      <tr>
+        <td>ad_slg_032.mp4</td><td>clip_003</td><td>9.8</td><td>13.1</td><td>3.3s</td>
+        <td><span class="lbl lbl-char" style="font-size:11px">gacha_summon</span></td>
+        <td style="font-size:11px;color:var(--text2)">gacha(0.45); rare SSR(0.40); reward(0.31)</td>
+        <td><span class="badge-pos">high</span></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<!-- END SECTION 2 -->
+
+<!-- SECTION 3: ANALYSIS -->
+<div class="section" id="analysis">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(6,182,212,.15);color:var(--phase2)">三</div>
+    <div>
+      <h2>阶段二：数据分析层 <span style="font-size:14px;color:var(--text2);font-weight:400">Analysis</span></h2>
+      <div class="subtitle">共现分析 · 结构序列 · 完播率交叉 · 可视化体系</div>
+    </div>
+  </div>
+
+  <h3>片段级共现分析</h3>
+  <p>目标：找出高表现素材中频繁出现的语义标签，识别<strong>关键因子</strong>。</p>
+  <div class="flow" style="gap:4px;flex-wrap:wrap;margin-bottom:20px">
+    <div class="flow-item"><div class="label">按 tier 分组</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">统计标签频次</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">计算提升系数</div><div class="sub">高表现占比 / 全量占比</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">正/负向因子</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>primary_label</th><th>高表现组出现率</th><th>全量出现率</th><th>提升系数</th><th>判定</th></tr>
+      <tr>
+        <td><span class="lbl lbl-char" style="font-size:11px">gacha_summon</span></td>
+        <td><strong style="color:var(--green)">65%</strong></td><td>30%</td>
+        <td><strong style="color:var(--green)">2.17x</strong></td>
+        <td><span class="badge-pos">强正向因子</span></td>
+      </tr>
+      <tr>
+        <td><span class="lbl lbl-battle" style="font-size:11px">epic_battle</span></td>
+        <td><strong style="color:var(--green)">78%</strong></td><td>45%</td>
+        <td><strong style="color:var(--green)">1.73x</strong></td>
+        <td><span class="badge-pos">强正向因子</span></td>
+      </tr>
+      <tr>
+        <td><span class="lbl lbl-cta" style="font-size:11px">play_now_cta</span></td>
+        <td>82%</td><td>80%</td>
+        <td>1.03x</td>
+        <td><span class="badge-neu">中性（标配）</span></td>
+      </tr>
+      <tr>
+        <td><span class="lbl lbl-story" style="font-size:11px">character_dialogue</span></td>
+        <td><strong style="color:var(--red)">20%</strong></td><td>55%</td>
+        <td><strong style="color:var(--red)">0.36x</strong></td>
+        <td><span class="badge-neg">潜在负向因子</span></td>
+      </tr>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--text2)">判定规则：提升系数 &gt; 1.5 → 强正向因子；&lt; 0.5 → 潜在负向因子</p>
+
+  <h3>结构序列分析 · 高表现模板</h3>
+  <p>不仅看「有没有」，还看「在什么位置出现」。通过 n-gram 序列挖掘提炼共性结构：</p>
+
+  <div class="template-grid">
+    <div class="tmpl-card" style="border-color:rgba(239,68,68,.3)">
+      <div class="tmpl-header">
+        <span class="tmpl-tag" style="background:rgba(239,68,68,.15);color:#fca5a5">模板 A</span>
+        <h4>震撼开场型（适合 SLG）</h4>
+      </div>
+      <div class="tmpl-flow">
+        <span class="step">cinematic</span><span class="arrow">→</span>
+        <span class="step">epic_battle</span><span class="arrow">→</span>
+        <span class="step">strategic</span><span class="arrow">→</span>
+        <span class="step">reward</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">前 3 秒高冲击画面拉住完播，中段展示策略玩法，结尾奖励引导转化</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(139,92,246,.3)">
+      <div class="tmpl-header">
+        <span class="tmpl-tag" style="background:rgba(139,92,246,.15);color:#c4b5fd">模板 B</span>
+        <h4>抽卡诱惑型（适合 RPG/卡牌）</h4>
+      </div>
+      <div class="tmpl-flow">
+        <span class="step">hero_showcase</span><span class="arrow">→</span>
+        <span class="step">gacha</span><span class="arrow">→</span>
+        <span class="step">SSR reveal</span><span class="arrow">→</span>
+        <span class="step">epic_battle</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">展示角色 → 抽卡悬念 → 爆出稀有 → 实战效果，制造「我也想要」心理</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(16,185,129,.3)">
+      <div class="tmpl-header">
+        <span class="tmpl-tag" style="background:rgba(16,185,129,.15);color:#6ee7b7">模板 C</span>
+        <h4>前后对比型（通用）</h4>
+      </div>
+      <div class="tmpl-flow">
+        <span class="step">losing_battle</span><span class="arrow">→</span>
+        <span class="step">evolution</span><span class="arrow">→</span>
+        <span class="step">winning</span><span class="arrow">→</span>
+        <span class="step">power_compare</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">「弱 → 强」叙事弧线，利用反差制造爽感</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(245,158,11,.3)">
+      <div class="tmpl-header">
+        <span class="tmpl-tag" style="background:rgba(245,158,11,.15);color:#fcd34d">模板 D</span>
+        <h4>叙事驱动型（欧美市场）</h4>
+      </div>
+      <div class="tmpl-flow">
+        <span class="step">narrator</span><span class="arrow">→</span>
+        <span class="step">story</span><span class="arrow">→</span>
+        <span class="step">plot_twist</span><span class="arrow">→</span>
+        <span class="step">awakening</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">用故事拉情感投入，适合欧美对叙事品质要求较高的用户群</p>
+    </div>
+  </div>
+
+  <h3>完播率 × 片段位置交叉分析</h3>
+  <p>叠加完播率曲线与片段边界，定位流失高发区间：</p>
+  <div class="heatmap-box">
+    <div class="hm-row">
+      <div class="hm-label">时间轴</div>
+      <div class="hm-bar" style="gap:2px;font-family:monospace;font-size:11px;color:var(--text2)">
+        0s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10s&nbsp;&nbsp;&nbsp;&nbsp;15s&nbsp;&nbsp;&nbsp;&nbsp;20s&nbsp;&nbsp;&nbsp;&nbsp;25s&nbsp;&nbsp;&nbsp;&nbsp;30s
+      </div>
+    </div>
+    <div class="hm-row">
+      <div class="hm-label">完播率</div>
+      <div class="hm-bar">
+        <div class="hm-seg hm-full" style="width:35%;border-radius:4px 0 0 4px">95%</div>
+        <div class="hm-seg hm-full" style="width:20%">82%</div>
+        <div class="hm-seg hm-mid" style="width:20%">61%</div>
+        <div class="hm-seg hm-low" style="width:25%;border-radius:0 4px 4px 0">38%</div>
+      </div>
+    </div>
+    <div class="hm-row">
+      <div class="hm-label">片段标签</div>
+      <div class="hm-bar" style="gap:2px">
+        <div class="hm-seg" style="width:35%;background:rgba(99,102,241,.2);border-radius:4px;font-size:10px;color:var(--accent)">cinematic / battle</div>
+        <div class="hm-seg" style="width:20%;background:rgba(99,102,241,.2);border-radius:4px;font-size:10px;color:var(--accent)">strategic</div>
+        <div class="hm-seg hm-warn" style="width:20%;border-radius:4px;font-size:10px">⚠️ dialogue</div>
+        <div class="hm-seg" style="width:25%;background:rgba(236,72,153,.15);border-radius:4px;font-size:10px;color:var(--pink)">CTA</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:12px;color:var(--red)">↑ 流失高发区：中段对话过长，建议压缩至 3 秒内或替换为战斗/奖励画面</p>
+  </div>
+
+  <h3>可视化输出体系</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>可视化工具</th><th>用途</th><th>使用场景</th></tr>
+      <tr><td>语义词云</td><td>快速感知高/低表现素材关键词分布差异</td><td>月度创意复盘会</td></tr>
+      <tr><td>聚类图谱</td><td>将全量片段聚合，发现内容盲区</td><td>创意方向规划</td></tr>
+      <tr><td>片段评价表</td><td>每个标签的出现频率 × 平均 CTR × 完播率</td><td>日常选题参考</td></tr>
+      <tr><td>时间轴热力图</td><td>完播曲线 + 片段标签叠加，定位流失点</td><td>素材优化诊断</td></tr>
+      <tr><td>结构流转桑基图</td><td>展示高表现素材片段序列流转路径</td><td>模板沉淀与培训</td></tr>
+    </table>
+  </div>
+</div>
+<!-- END SECTION 3 -->
+
+<!-- SECTION 4: PRODUCTION -->
+<div class="section" id="production">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(16,185,129,.15);color:var(--phase3)">四</div>
+    <div>
+      <h2>阶段三：创意生产层 <span style="font-size:14px;color:var(--text2);font-weight:400">Production</span></h2>
+      <div class="subtitle">数据驱动 Brief · 模块化素材组装 · 变体生成 · AIGC 辅助</div>
+    </div>
+  </div>
+
+  <h3>基于分析结论的创意 Brief</h3>
+  <p>分析层的输出直接转化为创意 Brief，实现<strong>数据驱动的创意方向指引</strong>：</p>
+  <div class="brief-box">
+    <div class="b-title">创意 Brief #2024-W38-SLG-US</div>
+    <div class="brief-row"><span class="brief-key">【产品】</span><span class="brief-val">XX War（SLG）</span></div>
+    <div class="brief-row"><span class="brief-key">【目标市场】</span><span class="brief-val">US / T1 English</span></div>
+    <div class="brief-row"><span class="brief-key">【投放渠道】</span><span class="brief-val">Meta (Facebook/Instagram Reels)，TikTok</span></div>
+    <div class="brief-row"><span class="brief-key">【创意目标】</span><span class="brief-val">提升 CTR（当前基准 1.2%，目标 1.8%+）</span></div>
+    <div class="brief-section">
+      <div class="brief-section-title">【数据洞察】</div>
+      <ul>
+        <li>本周期高表现素材共性：78% 含 epic_battle，65% 含 gacha 片段</li>
+        <li>高表现结构模板：震撼开场型（模板 A）提升系数最高</li>
+        <li>流失高发标签：character_dialogue（>5秒）、static_UI_showcase</li>
+        <li>竞品趋势：头部竞品近期大量使用「前后对比型」结构</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【创意方向】</div>
+      <ul>
+        <li>主方向：震撼开场型，前 3 秒使用大规模战斗场景</li>
+        <li>副方向：前后对比型，展示从弱变强的过程</li>
+        <li>避免：开头使用对话/静态 UI，中段对话超过 3 秒</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【素材结构】</div>
+      <ul>
+        <li>时长：25~35 秒</li>
+        <li>节奏：[开场冲击 3s] → [核心玩法 8-12s] → [奖励爽感 5-8s] → [CTA 3-5s]</li>
+        <li>必含元素：epic_battle, reward_explosion, play_now_cta</li>
+        <li>配乐：高能 BGM，前 2 秒有音效 hook</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【变体计划】</div>
+      <ul>
+        <li>V1：模板 A 原版</li>
+        <li>V2：替换中段为 gacha_summon</li>
+        <li>V3：替换开头为 narrator_intro（测试叙事开场）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>快速变体生成策略（单变量替换）</h3>
+  <p>在一条基础素材上，通过<strong>单变量替换</strong>快速生成变体，保证测试的可归因性：</p>
+  <div class="variant-box">
+    <div class="variant-row">
+      <div class="v-label">基础素材</div>
+      <div class="v-slots">
+        <div class="v-slot active">A 开场</div><div class="v-arrow">→</div>
+        <div class="v-slot active">B 核心</div><div class="v-arrow">→</div>
+        <div class="v-slot active">C 爽感</div><div class="v-arrow">→</div>
+        <div class="v-slot active">D 奖励</div><div class="v-arrow">→</div>
+        <div class="v-slot active">E CTA</div>
+      </div>
+    </div>
+    <div class="variant-row">
+      <div class="v-label">变体 1</div>
+      <div class="v-slots">
+        <div class="v-slot changed">A' 开场</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">B</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">C</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">D</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">E</div>
+        <div class="v-note">← 替换开头 hook</div>
+      </div>
+    </div>
+    <div class="variant-row">
+      <div class="v-label">变体 2</div>
+      <div class="v-slots">
+        <div class="v-slot neutral">A</div><div class="v-arrow">→</div>
+        <div class="v-slot changed">B' 核心</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">C</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">D</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">E</div>
+        <div class="v-note">← 替换核心展示</div>
+      </div>
+    </div>
+    <div class="variant-row">
+      <div class="v-label">变体 3</div>
+      <div class="v-slots">
+        <div class="v-slot neutral">A</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">B</div><div class="v-arrow">→</div>
+        <div class="v-slot changed">C' 爽感</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">D</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">E</div>
+        <div class="v-note">← 替换爽感片段</div>
+      </div>
+    </div>
+    <div class="variant-row">
+      <div class="v-label">变体 4</div>
+      <div class="v-slots">
+        <div class="v-slot neutral">A</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">B</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">C</div><div class="v-arrow">→</div>
+        <div class="v-slot neutral">D</div><div class="v-arrow">→</div>
+        <div class="v-slot changed">E' CTA</div>
+        <div class="v-note">← 替换 CTA</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>AIGC 辅助内容生成</h3>
+  <div class="tools-grid">
+    <div class="tool-item">
+      <div class="t-cat">脚本 / 分镜</div>
+      <div class="t-name">GPT-4 / Claude</div>
+      <div class="t-desc">基于 Brief 自动生成分镜脚本和对白</div>
+    </div>
+    <div class="tool-item">
+      <div class="t-cat">图像素材</div>
+      <div class="t-name">Midjourney / SD</div>
+      <div class="t-desc">生成角色立绘、场景概念图、UI 截图</div>
+    </div>
+    <div class="tool-item">
+      <div class="t-cat">视频片段</div>
+      <div class="t-name">Runway / Pika / Kling</div>
+      <div class="t-desc">图生视频，生成过渡动画和特效镜头</div>
+    </div>
+    <div class="tool-item">
+      <div class="t-cat">配音</div>
+      <div class="t-name">ElevenLabs / Azure TTS</div>
+      <div class="t-desc">多语言本地化旁白配音</div>
+    </div>
+    <div class="tool-item">
+      <div class="t-cat">配乐</div>
+      <div class="t-name">Suno / Udio</div>
+      <div class="t-desc">按风格需求生成背景音乐</div>
+    </div>
+    <div class="tool-item">
+      <div class="t-cat">翻译本地化</div>
+      <div class="t-name">GPT + 人工校对</div>
+      <div class="t-desc">广告文案多语言翻译，覆盖 T1/T2 市场</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--yellow);margin-top:8px">⚠️ AIGC 生成内容需人工审核，确保符合平台广告政策和文化敏感度要求。</p>
+</div>
+<!-- END SECTION 4 -->
+
+<!-- SECTION 5: VALIDATION -->
+<div class="section" id="validation">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--phase4)">五</div>
+    <div>
+      <h2>阶段四：验证与迭代层 <span style="font-size:14px;color:var(--text2);font-weight:400">Validation</span></h2>
+      <div class="subtitle">结构化 A/B 测试 · 数据回收指标 · 迭代决策矩阵</div>
+    </div>
+  </div>
+
+  <h3>结构化 A/B 测试框架</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>测试类型</th><th>方法</th><th>目标</th></tr>
+      <tr><td><strong>爆点插入测试</strong></td><td>将高表现片段插入低表现素材</td><td>验证特定片段的提升效果</td></tr>
+      <tr><td><strong>段落替换测试</strong></td><td>同位置替换不同标签的片段</td><td>评估单一片段的贡献度</td></tr>
+      <tr><td><strong>结构模板测试</strong></td><td>同内容按不同模板排列</td><td>验证结构顺序对转化的影响</td></tr>
+      <tr><td><strong>开头 Hook 测试</strong></td><td>仅替换前 3 秒</td><td>快速优化 CTR</td></tr>
+      <tr><td><strong>CTA 测试</strong></td><td>仅替换结尾引导</td><td>优化点击转化率</td></tr>
+    </table>
+  </div>
+
+  <h4>测试规范</h4>
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+    <div class="card"><div class="card-icon">🔬</div><h4>单变量原则</h4><p>每次测试只改变一个变量（片段/位置/时长）</p></div>
+    <div class="card"><div class="card-icon">🎵</div><h4>其他元素一致</h4><p>保持 BGM、配音、字幕等其他元素完全一致</p></div>
+    <div class="card"><div class="card-icon">⚖️</div><h4>相同预算</h4><p>每个变体分配相同预算，投放相同受众人群</p></div>
+    <div class="card"><div class="card-icon">📈</div><h4>最低样本量</h4><p>每个变体至少 1000 次展示，建议 5000+</p></div>
+    <div class="card"><div class="card-icon">📅</div><h4>测试周期</h4><p>最少 3 天，建议 5~7 天完整测试</p></div>
+  </div>
+
+  <h3>数据回收指标</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>指标</th><th>采集来源</th><th>分析用途</th></tr>
+      <tr><td><strong>CTR</strong></td><td>投放后台</td><td>素材吸引力评估</td></tr>
+      <tr><td><strong>CVR</strong></td><td>投放后台</td><td>转化效果评估</td></tr>
+      <tr><td><strong>CPI / CPA</strong></td><td>投放后台</td><td>成本效率评估</td></tr>
+      <tr><td><strong>ROAS</strong></td><td>投放后台 + BI</td><td>变现回报评估</td></tr>
+      <tr><td><strong>完播率曲线</strong></td><td>平台分析工具</td><td>流失点诊断</td></tr>
+      <tr><td><strong>3s / 5s 播放率</strong></td><td>平台分析工具</td><td>开头 Hook 效果</td></tr>
+    </table>
+  </div>
+
+  <h3>迭代决策矩阵</h3>
+  <div class="matrix">
+    <div class="matrix-item" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)">
+      <div class="m-header">
+        <span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">CTR 高</span>
+        <span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">CVR 高</span>
+      </div>
+      <p><strong style="color:var(--green)">规模放量</strong>，提取结构模板作为标准，进入模板库沉淀</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.3)">
+      <div class="m-header">
+        <span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">CTR 高</span>
+        <span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">CVR 低</span>
+      </div>
+      <p>素材吸引人但与游戏体验不符，<strong style="color:var(--yellow)">调整中段玩法展示</strong>的真实度</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.3)">
+      <div class="m-header">
+        <span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">CTR 低</span>
+        <span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">CVR 高</span>
+      </div>
+      <p>素材精准但不够吸引眼球，<strong style="color:var(--blue)">优化前 3 秒 Hook</strong>，加强开场冲击力</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.3)">
+      <div class="m-header">
+        <span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">CTR 低</span>
+        <span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">CVR 低</span>
+      </div>
+      <p><strong style="color:var(--red)">淘汰</strong>，分析其片段标签，记录为负向因子，避免下次重复</p>
+    </div>
+  </div>
+</div>
+<!-- END SECTION 5 -->
+
+<!-- SECTION 6: ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(236,72,153,.15);color:var(--pink)">六</div>
+    <div>
+      <h2>落地路线图</h2>
+      <div class="subtitle">分阶段实施 · 团队协作 · 工具清单</div>
+    </div>
+  </div>
+
+  <h3>分阶段实施计划</h3>
+
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(99,102,241,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase1);flex-shrink:0"></div>
+      <h4>Phase 0 · 基础建设</h4>
+      <span>第 1~2 周</span>
+    </div>
+    <div class="ph-body">
+      <ul class="checklist">
+        <li>搭建素材库目录结构，梳理历史素材并标注表现层级</li>
+        <li>部署 CLIP / BLIP 模型环境（本地 GPU 或云端推理服务）</li>
+        <li>确定中重度手游语义标签体系（基于本方案模板调整）</li>
+        <li>完成 3~5 条素材的试切分，人工校验参数合理性</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(6,182,212,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase2);flex-shrink:0"></div>
+      <h4>Phase 1 · 分析能力建设</h4>
+      <span>第 3~4 周</span>
+    </div>
+    <div class="ph-body">
+      <ul class="checklist">
+        <li>完成全量历史素材的切分与标注</li>
+        <li>建立片段级共现分析 Pipeline</li>
+        <li>产出第一版「片段评价表」和「结构模板库」</li>
+        <li>输出第一份数据驱动的创意 Brief</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(16,185,129,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase3);flex-shrink:0"></div>
+      <h4>Phase 2 · 生产流程融合</h4>
+      <span>第 5~8 周</span>
+    </div>
+    <div class="ph-body">
+      <ul class="checklist">
+        <li>将 Brief 生成流程嵌入每周创意会</li>
+        <li>建立片段库检索与组装工具（脚本 / 简易 UI）</li>
+        <li>启动第一轮结构化 A/B 测试</li>
+        <li>引入 AIGC 工具辅助生成特定类型片段</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(245,158,11,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase4);flex-shrink:0"></div>
+      <h4>Phase 3 · 闭环优化</h4>
+      <span>持续迭代</span>
+    </div>
+    <div class="ph-body">
+      <ul class="checklist">
+        <li>建立「投放数据 → 片段分析 → Brief 刷新」自动化 Pipeline</li>
+        <li>积累标签级表现数据，持续更新正/负向因子库</li>
+        <li>沉淀高表现结构模板，形成团队知识资产</li>
+        <li>定期（月度）复盘，优化标签体系和模型参数</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>团队角色与协作</h3>
+  <div class="team-diagram">
+    <div class="team-node">
+      <h4>📊 投放优化师</h4>
+      <ul>
+        <li>数据回收与清洗</li>
+        <li>A/B 测试执行</li>
+        <li>ROI 把控</li>
+        <li>投放策略制定</li>
+      </ul>
+    </div>
+    <div class="team-center">
+      <div style="font-size:12px;color:var(--text2);text-align:center">数据洞察 &amp; Brief ↕ 表现反馈</div>
+      <div class="team-center-node">
+        <h4>⚙️ 技术 / 算法</h4>
+        <ul>
+          <li>模型部署与维护</li>
+          <li>切分 Pipeline</li>
+          <li>可视化工具</li>
+          <li>自动化流程</li>
+        </ul>
+      </div>
+    </div>
+    <div class="team-node">
+      <h4>✍️ 创意策划 / 编导</h4>
+      <ul>
+        <li>脚本撰写</li>
+        <li>Brief 管理</li>
+        <li>竞品分析</li>
+        <li>选题方向决策</li>
+      </ul>
+    </div>
+    <div class="team-bottom">
+      <div class="team-node" style="max-width:300px;text-align:center">
+        <h4>🎬 视频制作 / 剪辑</h4>
+        <ul style="text-align:left">
+          <li>素材组装与剪辑</li>
+          <li>变体批量生成</li>
+          <li>AIGC 工具应用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>所需工具与资源清单</h3>
+  <div class="tools-grid">
+    <div class="tool-item"><div class="t-cat">模型</div><div class="t-name">CLIP (ViT-L/14) / BLIP-2</div><div class="t-desc">视频帧语义编码与标注</div></div>
+    <div class="tool-item"><div class="t-cat">计算资源</div><div class="t-name">A100 / RTX 4090</div><div class="t-desc">模型推理，或使用云推理 API</div></div>
+    <div class="tool-item"><div class="t-cat">视频处理</div><div class="t-name">FFmpeg / MoviePy</div><div class="t-desc">视频切分、帧抽样、拼接</div></div>
+    <div class="tool-item"><div class="t-cat">数据处理</div><div class="t-name">Python (pandas / sklearn)</div><div class="t-desc">共现分析、聚类、统计</div></div>
+    <div class="tool-item"><div class="t-cat">可视化</div><div class="t-name">Plotly / Streamlit</div><div class="t-desc">词云、热力图、仪表盘</div></div>
+    <div class="tool-item"><div class="t-cat">竞品采集</div><div class="t-name">AppGrowing / SocialPeta</div><div class="t-desc">竞品广告素材抓取</div></div>
+    <div class="tool-item"><div class="t-cat">投放后台</div><div class="t-name">Meta / TikTok / AppLovin</div><div class="t-desc">数据回收与素材管理</div></div>
+    <div class="tool-item"><div class="t-cat">协作</div><div class="t-name">飞书 / Notion</div><div class="t-desc">Brief 管理与片段库检索</div></div>
+  </div>
+</div>
+<!-- END SECTION 6 -->
+
+<!-- SECTION 7: NOTES -->
+<div class="section" id="notes">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--yellow)">七</div>
+    <div>
+      <h2>关键注意事项</h2>
+      <div class="subtitle">方法论层面 · 执行层面</div>
+    </div>
+  </div>
+  <h3>方法论层面</h3>
+  <div class="caution-list">
+    <div class="caution-item warn">
+      <div class="ci-icon">⚠️</div>
+      <div>
+        <h4>AI 标注不是真理</h4>
+        <p>语义标签的置信度分数（如 0.26）仅为相对排序参考，低分数不代表"错"，高分数不代表"对"。需要定期人工抽检校准。</p>
+      </div>
+    </div>
+    <div class="caution-item warn">
+      <div class="ci-icon">🔗</div>
+      <div>
+        <h4>相关性 ≠ 因果性</h4>
+        <p>共现分析发现的"高表现因子"只能说明相关关系，不能直接等同于因果。必须通过 A/B 测试进行验证。</p>
+      </div>
+    </div>
+    <div class="caution-item info">
+      <div class="ci-icon">🔄</div>
+      <div>
+        <h4>标签体系需要持续迭代</h4>
+        <p>初始标签集不可能覆盖所有创意元素，随着素材积累和分析深入，应持续补充和调整标签体系。</p>
+      </div>
+    </div>
+    <div class="caution-item info">
+      <div class="ci-icon">📉</div>
+      <div>
+        <h4>避免过拟合</h4>
+        <p>不要因为某个片段在 3~5 条素材中表现好就大规模复制，样本量不够时结论不可靠。</p>
+      </div>
+    </div>
+  </div>
+  <h3>执行层面</h3>
+  <div class="caution-list">
+    <div class="caution-item warn">
+      <div class="ci-icon">📋</div>
+      <div>
+        <h4>平台政策合规</h4>
+        <p>各广告平台对素材内容有审核标准，确保 AIGC 生成内容和竞品参考内容不触犯政策红线。</p>
+      </div>
+    </div>
+    <div class="caution-item warn">
+      <div class="ci-icon">🌍</div>
+      <div>
+        <h4>文化本地化</h4>
+        <p>中重度游戏的海外投放涉及多地区，不同文化对暴力、宗教、性别表现敏感度不同，标签分析需按地区分层。</p>
+      </div>
+    </div>
+    <div class="caution-item info">
+      <div class="ci-icon">🔒</div>
+      <div>
+        <h4>数据安全</h4>
+        <p>竞品素材仅用于分析参考，不直接使用竞品素材片段进行投放，避免法律风险。</p>
+      </div>
+    </div>
+    <div class="caution-item info">
+      <div class="ci-icon">🤝</div>
+      <div>
+        <h4>人机协作</h4>
+        <p>整套方案是「AI 辅助 + 人工决策」模式。AI 负责结构化拆解与规律发现，创意方向和最终决策仍由人主导。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END SECTION 7 -->
+
+<!-- SECTION 8: SUMMARY -->
+<div class="section" id="summary" style="border-bottom:none">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(99,102,241,.15);color:var(--accent)">八</div>
+    <div>
+      <h2>总结</h2>
+      <div class="subtitle">完整闭环 · 核心价值</div>
+    </div>
+  </div>
+  <p>本方案将 AI 语义分割方法论与海外投放实际工作流相融合，形成完整的数据驱动创意生产闭环：</p>
+  <div class="summary-flow">
+    <div class="sf-item">
+      <div class="sf-line"><div class="sf-dot" style="background:var(--phase1)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase1),var(--phase2))"></div></div>
+      <div class="sf-content">
+        <h4>素材拆解</h4>
+        <p>AI 语义切分 + 多模态标签标注，将整条素材分解为可分析的结构单元</p>
+      </div>
+    </div>
+    <div class="sf-item">
+      <div class="sf-line"><div class="sf-dot" style="background:var(--phase2)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase2),var(--phase3))"></div></div>
+      <div class="sf-content">
+        <h4>规律发现</h4>
+        <p>共现分析 + 结构序列挖掘，提炼高表现素材的共性结构模板与因子库</p>
+      </div>
+    </div>
+    <div class="sf-item">
+      <div class="sf-line"><div class="sf-dot" style="background:var(--phase3)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase3),var(--phase4))"></div></div>
+      <div class="sf-content">
+        <h4>创意生产</h4>
+        <p>数据驱动 Brief + 模块化素材组装 + AIGC 辅助，高效批量生产变体</p>
+      </div>
+    </div>
+    <div class="sf-item">
+      <div class="sf-line"><div class="sf-dot" style="background:var(--phase4)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase4),var(--accent))"></div></div>
+      <div class="sf-content">
+        <h4>验证迭代</h4>
+        <p>结构化 A/B 测试 + 数据回收闭环，用真实投放结果验证并修正分析结论</p>
+      </div>
+    </div>
+    <div class="sf-item">
+      <div class="sf-line"><div class="sf-dot" style="background:var(--accent)"></div></div>
+      <div class="sf-content">
+        <h4>知识沉淀</h4>
+        <p>模板库 + 因子库 + 可视化资产，形成团队可复用的创意知识体系</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:32px;padding:24px 28px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);border-radius:12px">
+    <p style="font-size:16px;font-weight:700;color:var(--text);margin:0;line-height:1.6">
+      核心价值：让创意从「凭感觉」走向「有结构」，让优化从「试运气」走向「有方向」。
+    </p>
+  </div>
+</div>
+<!-- END SECTION 8 -->
+
+<!-- FOOTER -->
+<div style="padding:24px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+  <div style="font-size:12px;color:var(--text2)">AI 驱动的海外投放创意生产方案 · 中重度手游版</div>
+  <div style="font-size:12px;color:var(--text2)">基于 AI 语义分割方法论 · 2024</div>
+</div>
+
+</div><!-- end #main -->
+
+<script>
+// Active nav link on scroll
+const sections = document.querySelectorAll('.section, .hero');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`#sidebar nav a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
