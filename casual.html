@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 驱动的海外投放创意生产方案（休闲/超休闲手游）</title>
+<style>
+:root {
+  --bg:#0f1117;--bg2:#1a1d27;--bg3:#222636;--border:#2e3347;
+  --text:#e2e8f0;--text2:#94a3b8;
+  --accent:#f59e0b;--accent2:#fbbf24;
+  --green:#10b981;--yellow:#f59e0b;--red:#ef4444;
+  --blue:#3b82f6;--cyan:#06b6d4;--pink:#ec4899;--purple:#8b5cf6;
+  --phase1:#f59e0b;--phase2:#10b981;--phase3:#ec4899;--phase4:#6366f1;
+  --sidebar-w:260px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;}
+#sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:0 0 40px;}
+#sidebar .logo{padding:24px 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+#sidebar .logo h2{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.5px;text-transform:uppercase;}
+#sidebar .logo p{font-size:11px;color:var(--text2);margin-top:4px;}
+#sidebar nav a{display:block;padding:8px 20px;color:var(--text2);text-decoration:none;font-size:13px;transition:all .2s;border-left:2px solid transparent;}
+#sidebar nav a:hover,#sidebar nav a.active{color:var(--text);background:rgba(245,158,11,.1);border-left-color:var(--accent);}
+#sidebar nav .nav-label{padding:10px 20px 4px;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;}
+#sidebar nav .sub{padding-left:32px;font-size:12px;}
+#main{margin-left:var(--sidebar-w);padding:0 0 80px;}
+.hero{background:linear-gradient(135deg,#1a1600 0%,#0f1117 50%,#1a1020 100%);border-bottom:1px solid var(--border);padding:60px 60px 50px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 70%);pointer-events:none;}
+.hero .badge{display:inline-block;padding:4px 12px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:20px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:20px;}
+.hero h1{font-size:32px;font-weight:800;line-height:1.3;margin-bottom:16px;background:linear-gradient(135deg,#e2e8f0,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--text2);max-width:620px;font-size:15px;line-height:1.8;}
+.hero .tags{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;}
+.hero .tag{padding:4px 10px;border-radius:6px;font-size:12px;font-weight:500;background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.section{padding:48px 60px;border-bottom:1px solid var(--border);}
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;}
+.phase-badge{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;font-size:20px;font-weight:800;flex-shrink:0;}
+.section-header h2{font-size:22px;font-weight:700;color:var(--text);}
+.section-header .subtitle{font-size:13px;color:var(--text2);margin-top:2px;}
+h3{font-size:16px;font-weight:700;margin:32px 0 14px;color:var(--text);display:flex;align-items:center;gap:8px;}
+h3::before{content:'';display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--accent);}
+h4{font-size:14px;font-weight:600;color:var(--text2);margin:20px 0 10px;text-transform:uppercase;letter-spacing:.5px;}
+p{color:var(--text2);margin-bottom:12px;}
+strong{color:var(--text);font-weight:600;}
+.flow{display:flex;align-items:center;gap:0;margin:24px 0;flex-wrap:wrap;}
+.flow-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 18px;text-align:center;min-width:110px;}
+.flow-item .label{font-size:13px;font-weight:600;color:var(--text);}
+.flow-item .sub{font-size:11px;color:var(--text2);margin-top:3px;}
+.flow-arrow{color:var(--text2);font-size:18px;padding:0 6px;flex-shrink:0;}
+.flow-group{display:flex;flex-direction:column;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:120px;}
+.flow-group .g-title{font-size:11px;font-weight:700;margin-bottom:6px;}
+.flow-group .g-item{font-size:12px;color:var(--text2);padding:2px 0;}
+.table-wrap{overflow-x:auto;margin:16px 0;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--bg3);color:var(--text);font-size:13px;font-weight:600;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+td{padding:11px 16px;font-size:13px;color:var(--text2);border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.badge-pos{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(16,185,129,.15);color:var(--green);}
+.badge-neg{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(239,68,68,.15);color:var(--red);}
+.badge-neu{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(148,163,184,.1);color:var(--text2);}
+.code-block{background:#0d1117;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0;}
+.code-block .code-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border);}
+.code-block .code-lang{font-size:12px;color:var(--text2);font-weight:500;}
+.code-block pre{padding:16px 20px;overflow-x:auto;font-family:"JetBrains Mono","Fira Code",Consolas,monospace;font-size:12.5px;line-height:1.7;color:#c9d1d9;}
+.code-block .c{color:#8b949e;}.code-block .s{color:#a5d6ff;}.code-block .k{color:#ff7b72;}.code-block .n{color:#d2a8ff;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:16px 0;}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s,transform .2s;}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.card .card-icon{font-size:24px;margin-bottom:10px;}
+.card h4{font-size:14px;font-weight:700;color:var(--text);margin:0 0 6px;text-transform:none;letter-spacing:0;}
+.card p{font-size:13px;color:var(--text2);margin:0;}
+.pain-list{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.pain-item{display:flex;gap:14px;align-items:flex-start;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;border-left:3px solid var(--red);}
+.pain-item .p-icon{font-size:18px;flex-shrink:0;}
+.pain-item .p-title{font-size:13px;font-weight:600;color:var(--text);}
+.pain-item .p-desc{font-size:12px;color:var(--text2);margin-top:2px;}
+.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+.tmpl-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px;overflow:hidden;}
+.tmpl-card .tmpl-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.tmpl-card .tmpl-tag{padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.5px;}
+.tmpl-card h4{font-size:14px;color:var(--text);margin:0;text-transform:none;letter-spacing:0;}
+.tmpl-card .tmpl-flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:10px 0;}
+.tmpl-card .step{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--text2);}
+.tmpl-card .arrow{color:var(--text2);font-size:12px;}
+.tmpl-card .tmpl-note{font-size:12px;color:var(--text2);margin-top:8px;}
+.phase-block{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.phase-block .ph-header{display:flex;align-items:center;gap:12px;padding:14px 20px;}
+.phase-block .ph-header h4{font-size:14px;font-weight:700;color:var(--text);margin:0;text-transform:none;letter-spacing:0;}
+.phase-block .ph-header span{font-size:12px;color:var(--text2);margin-left:auto;}
+.phase-block .ph-body{padding:16px 20px;}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.checklist li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);}
+.checklist li::before{content:'○';color:var(--text2);flex-shrink:0;margin-top:1px;}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+.matrix-item{border-radius:10px;padding:16px;border:1px solid var(--border);}
+.matrix-item .m-header{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.matrix-item .m-badge{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;}
+.matrix-item p{font-size:13px;color:var(--text2);margin:0;}
+.heatmap-box{background:#0d1117;border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin:16px 0;}
+.hm-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.hm-label{font-size:11px;color:var(--text2);width:80px;flex-shrink:0;text-align:right;}
+.hm-bar{flex:1;display:flex;align-items:center;}
+.hm-seg{height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;}
+.variant-box{margin:16px 0;}
+.variant-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.v-label{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;}
+.v-slots{display:flex;gap:6px;align-items:center;flex:1;}
+.v-slot{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;min-width:60px;}
+.v-slot.active{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.5);color:var(--accent);}
+.v-slot.changed{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5);color:var(--green);}
+.v-slot.neutral{background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.v-note{font-size:11px;color:var(--text2);margin-left:8px;}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0;}
+.tool-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.tool-item .t-cat{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;}
+.tool-item .t-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.tool-item .t-desc{font-size:11px;color:var(--text2);}
+.brief-box{background:#0d1117;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:20px 24px;margin:16px 0;}
+.brief-box .b-title{font-size:14px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;}
+.brief-row{display:flex;gap:16px;margin-bottom:6px;}
+.brief-key{color:var(--text2);width:90px;flex-shrink:0;font-size:12px;}
+.brief-val{color:var(--text);font-size:13px;}
+.brief-section{margin-top:14px;}
+.brief-section-title{font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:6px;}
+.brief-section ul{list-style:none;}
+.brief-section ul li{color:var(--text2);font-size:12px;padding:2px 0;}
+.brief-section ul li::before{content:'· ';color:var(--accent);}
+.caution-list{display:flex;flex-direction:column;gap:12px;margin:16px 0;}
+.caution-item{display:flex;gap:14px;padding:14px 16px;border-radius:10px;border:1px solid var(--border);}
+.caution-item.warn{border-left:3px solid var(--yellow);background:rgba(245,158,11,.04);}
+.caution-item.info{border-left:3px solid var(--blue);background:rgba(59,130,246,.04);}
+.caution-item .ci-icon{font-size:18px;flex-shrink:0;}
+.caution-item h4{font-size:13px;font-weight:700;color:var(--text);margin:0 0 4px;text-transform:none;letter-spacing:0;}
+.caution-item p{font-size:12px;margin:0;}
+.summary-flow{display:flex;flex-direction:column;gap:0;margin:24px 0;max-width:480px;}
+.sf-item{display:flex;align-items:flex-start;gap:16px;}
+.sf-line{display:flex;flex-direction:column;align-items:center;}
+.sf-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px;}
+.sf-bar{width:2px;flex:1;min-height:30px;background:linear-gradient(var(--accent),transparent);}
+.sf-item:last-child .sf-bar{display:none;}
+.sf-content{padding-bottom:20px;}
+.sf-content h4{font-size:14px;font-weight:700;color:var(--text);margin:0 0 4px;text-transform:none;letter-spacing:0;}
+.sf-content p{font-size:12px;color:var(--text2);margin:0;}
+.label-group{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.lbl{padding:4px 10px;border-radius:6px;font-size:12px;border:1px solid;}
+.lbl-hook{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:#fcd34d;}
+.lbl-gameplay{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#6ee7b7;}
+.lbl-fail{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#fca5a5;}
+.lbl-win{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);color:#c4b5fd;}
+.lbl-satisfy{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:#67e8f9;}
+.lbl-social{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3);color:#f9a8d4;}
+.lbl-cta{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.3);color:#a5b4fc;}
+.lbl-style{background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.3);color:#cbd5e1;}
+.insight-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:16px 20px;margin:12px 0;}
+.insight-box .i-title{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.insight-box p{font-size:13px;color:var(--text2);margin:0;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:900px){:root{--sidebar-w:0px;}#sidebar{display:none;}.section{padding:32px 20px;}.hero{padding:40px 20px 32px;}.template-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div class="logo">
+    <h2>休闲游戏创意方案</h2>
+    <p>AI 驱动 · 休闲/超休闲 · 海外投放</p>
+  </div>
+  <nav>
+    <div class="nav-label">总览</div>
+    <a href="#overview">一、方案概述</a>
+    <div class="nav-label">四大阶段</div>
+    <a href="#decomp">二、素材拆解层</a>
+    <a href="#decomp" class="sub">· 素材采集</a>
+    <a href="#decomp" class="sub">· AI 语义切分</a>
+    <a href="#decomp" class="sub">· 标签体系</a>
+    <a href="#analysis">三、数据分析层</a>
+    <a href="#analysis" class="sub">· 共现分析</a>
+    <a href="#analysis" class="sub">· 结构模板</a>
+    <a href="#analysis" class="sub">· 完播率分析</a>
+    <a href="#production">四、创意生产层</a>
+    <a href="#production" class="sub">· Brief 生成</a>
+    <a href="#production" class="sub">· 变体策略</a>
+    <a href="#production" class="sub">· AIGC 辅助</a>
+    <a href="#validation">五、验证与迭代层</a>
+    <div class="nav-label">落地</div>
+    <a href="#roadmap">六、落地路线图</a>
+    <a href="#notes">七、关键注意事项</a>
+    <a href="#summary">八、总结</a>
+  </nav>
+</div>
+<div id="main">
+<div class="hero">
+  <div class="badge">CASUAL / HYPERCASUAL · AI-DRIVEN CREATIVE PRODUCTION</div>
+  <h1>AI 驱动的海外投放<br>创意生产方案</h1>
+  <p>专为休闲 / 超休闲手游定制。聚焦高频测试、Hook 驱动、爽感循环三大核心，用 AI 语义分割打通从素材拆解到批量变体生产的完整工作流。</p>
+  <div class="tags">
+    <span class="tag">休闲 / 超休闲手游</span>
+    <span class="tag">海外投放</span>
+    <span class="tag">Hook 驱动</span>
+    <span class="tag">高频变体测试</span>
+    <span class="tag">爽感循环</span>
+    <span class="tag">UGC 风格</span>
+  </div>
+</div>
+<!-- SECTION 1: OVERVIEW -->
+<div class="section" id="overview">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--accent)">一</div>
+    <div><h2>方案概述</h2><div class="subtitle">品类特征 · 核心痛点 · 整体框架</div></div>
+  </div>
+
+  <h3>休闲 / 超休闲手游的投放特征</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">⚡</div><h4>Hook 决定一切</h4><p>用户决策窗口极短，<strong>前 3 秒</strong>是生死线。Hook 强弱直接决定 CTR，是最高优先级优化点。</p></div>
+    <div class="card"><div class="card-icon">🔁</div><h4>高频测试模式</h4><p>单品每周需产出 <strong>20~50 条</strong>变体素材，以数量覆盖不确定性，快速筛出爆款结构。</p></div>
+    <div class="card"><div class="card-icon">😌</div><h4>爽感驱动转化</h4><p>用户下载动机来自「这个看起来很爽 / 很解压」，<strong>满足感、挫败感、反转感</strong>是核心情绪触发器。</p></div>
+    <div class="card"><div class="card-icon">🎮</div><h4>玩法即素材</h4><p>最高效的素材就是<strong>真实游戏画面录屏</strong>，不需要大制作，UGC 风格反而比精品 CG 表现更好。</p></div>
+  </div>
+
+  <h3>核心痛点</h3>
+  <div class="pain-list">
+    <div class="pain-item"><div class="p-icon">🎯</div><div><div class="p-title">Hook 靠直觉，没有结构化方法</div><div class="p-desc">每次开头怎么设计依赖个人经验，缺乏数据支撑的规律提炼</div></div></div>
+    <div class="pain-item"><div class="p-icon">🔬</div><div><div class="p-title">变体太多，测试结论难归因</div><div class="p-desc">同时跑几十条变体，哪个元素起作用说不清楚，优化无方向</div></div></div>
+    <div class="pain-item"><div class="p-icon">📉</div><div><div class="p-title">完播率断崖，不知道问题在哪一段</div><div class="p-desc">平台只给整体完播率，无法定位是哪个片段导致用户流失</div></div></div>
+    <div class="pain-item"><div class="p-icon">♻️</div><div><div class="p-title">创意素材复用率低</div><div class="p-desc">高表现素材的优质片段没有被系统拆解复用，每次都重新制作</div></div></div>
+  </div>
+
+  <h3>核心思路</h3>
+  <p style="color:var(--text);font-size:15px;font-weight:600;margin-bottom:20px">将素材从「整条视频」拆解到「片段」，用 AI 识别每段的情绪类型与结构位置，用数据找到爽感触发规律，批量复制高转化结构。</p>
+  <div class="flow" style="justify-content:center;gap:4px">
+    <div class="flow-item"><div class="label">素材输入</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(245,158,11,.4)"><div class="g-title" style="color:var(--phase1)">拆解层</div><div class="g-item">语义切分</div><div class="g-item">情绪标注</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(16,185,129,.4)"><div class="g-title" style="color:var(--phase2)">分析层</div><div class="g-item">Hook 规律</div><div class="g-item">爽感结构</div><div class="g-item">流失定位</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(236,72,153,.4)"><div class="g-title" style="color:var(--phase3)">生产层</div><div class="g-item">批量变体</div><div class="g-item">Hook 库</div><div class="g-item">AIGC 辅助</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-group" style="border-color:rgba(99,102,241,.4)"><div class="g-title" style="color:var(--phase4)">验证层</div><div class="g-item">高频 A/B</div><div class="g-item">快速淘汰</div><div class="g-item">爆款复制</div></div>
+  </div>
+</div>
+
+<!-- SECTION 2: DECOMPOSITION -->
+<div class="section" id="decomp">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--phase1)">二</div>
+    <div><h2>阶段一：素材拆解层 <span style="font-size:14px;color:var(--text2);font-weight:400">Decomposition</span></h2><div class="subtitle">素材采集 · AI 语义切分 · 情绪标签体系 · 输出格式</div></div>
+  </div>
+
+  <h3>素材采集与分级</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">📱</div><h4>自有素材</h4><p>从 Meta / TikTok / AppLovin / IronSource 导出全量素材。重点关注 <strong>IPM（每千次展示安装量）</strong>和 <strong>3s 播放率</strong>作为分级依据。</p></div>
+    <div class="card"><div class="card-icon">🕵️</div><h4>竞品素材</h4><p>通过 AppGrowing / TikTok Creative Center / Meta Ad Library 抓取同品类 Top 产品。重点盯<strong>投放天数长、同素材多地区复投</strong>的内容。</p></div>
+    <div class="card"><div class="card-icon">📹</div><h4>UGC / 创作者素材</h4><p>从 TikTok / YouTube Shorts 采集玩家自发创作内容，这类素材<strong>原生感强、信任度高</strong>，往往 CTR 超过精品制作。</p></div>
+  </div>
+
+  <div class="insight-box">
+    <div class="i-title">休闲品类分级重点</div>
+    <p>与中重度不同，休闲游戏的分级指标优先级为：<strong>IPM &gt; 3s播放率 &gt; CTR &gt; CPI</strong>。IPM 综合反映吸引力与转化，是最核心的衡量指标。</p>
+  </div>
+
+  <h3>AI 语义切分</h3>
+  <div class="flow" style="gap:4px;flex-wrap:wrap">
+    <div class="flow-item"><div class="label">原始视频</div></div><div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">帧抽样</div><div class="sub">8~10 fps</div></div><div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">CLIP 编码</div><div class="sub">语义向量</div></div><div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">相似度判断</div><div class="sub">阈值 0.82~0.87</div></div><div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="label">片段切分</div><div class="sub">最小 1.5s</div></div>
+  </div>
+
+  <h4>休闲手游推荐参数（与中重度的差异）</h4>
+  <div class="table-wrap"><table>
+    <tr><th>参数</th><th>休闲推荐值</th><th>中重度对比</th><th>原因</th></tr>
+    <tr><td>帧抽样率</td><td><strong style="color:var(--green)">8~10 fps</strong></td><td>5~8 fps</td><td>休闲素材节奏快、切换频繁，需更高采样捕捉变化</td></tr>
+    <tr><td>相似度阈值</td><td><strong style="color:var(--green)">0.82~0.87</strong></td><td>0.85~0.90</td><td>更敏感，避免把情绪变化大的相邻帧错误合并</td></tr>
+    <tr><td>最小片段时长</td><td><strong style="color:var(--green)">1.5~2 秒</strong></td><td>2~3 秒</td><td>超休闲素材单个镜头更短，最小单元更小</td></tr>
+    <tr><td>后处理合并</td><td><strong style="color:var(--yellow)">谨慎开启</strong></td><td>开启</td><td>休闲素材的短片段往往本身有独立语义，不宜强行合并</td></tr>
+  </table></div>
+
+  <h3>语义标签体系（休闲 / 超休闲专用）</h3>
+  <p>聚焦<strong>情绪触发</strong>和<strong>玩法展示</strong>两大维度，共 8 类 35+ 标签：</p>
+  <div class="label-group">
+    <span class="lbl lbl-hook">🎣 Hook 触发</span>
+    <span class="lbl lbl-gameplay">🎮 核心玩法</span>
+    <span class="lbl lbl-fail">😤 挫败/失败</span>
+    <span class="lbl lbl-win">🏆 胜利/完成</span>
+    <span class="lbl lbl-satisfy">✨ 爽感/满足</span>
+    <span class="lbl lbl-social">👀 社交证明</span>
+    <span class="lbl lbl-cta">📣 CTA 引导</span>
+    <span class="lbl lbl-style">🎨 画面风格</span>
+  </div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python · text_prompts（休闲/超休闲专用）</span></div>
+    <pre><span class="n">text_prompts</span> = [
+    <span class="c"># ── Hook 触发 ───────────────────────────────</span>
+    <span class="s">"an impossible looking challenge"</span>,   <span class="s">"a frustrating puzzle moment"</span>,
+    <span class="s">"can you solve this question"</span>,        <span class="s">"a surprising game mechanic reveal"</span>,
+    <span class="s">"a shocking before and after"</span>,
+
+    <span class="c"># ── 核心玩法展示 ────────────────────────────</span>
+    <span class="s">"one tap simple gameplay"</span>,            <span class="s">"satisfying match and clear"</span>,
+    <span class="s">"a ball rolling through obstacles"</span>,   <span class="s">"slicing or cutting objects"</span>,
+    <span class="s">"stacking or building blocks"</span>,        <span class="s">"merging items to upgrade"</span>,
+    <span class="s">"running and dodging obstacles"</span>,      <span class="s">"drawing a path to solve puzzle"</span>,
+
+    <span class="c"># ── 挫败 / 失败时刻 ─────────────────────────</span>
+    <span class="s">"a character failing or dying"</span>,       <span class="s">"a near miss moment"</span>,
+    <span class="s">"a wrong answer selected"</span>,            <span class="s">"level failed screen"</span>,
+    <span class="s">"a player struggling with hard level"</span>,
+
+    <span class="c"># ── 胜利 / 完成时刻 ─────────────────────────</span>
+    <span class="s">"level complete celebration"</span>,         <span class="s">"a perfect score achievement"</span>,
+    <span class="s">"coins and stars reward screen"</span>,      <span class="s">"character winning animation"</span>,
+
+    <span class="c"># ── 爽感 / 满足感 ───────────────────────────</span>
+    <span class="s">"satisfying domino chain reaction"</span>,   <span class="s">"asmr slime or cutting texture"</span>,
+    <span class="s">"colorful explosion of particles"</span>,    <span class="s">"a clean sweep or clear board"</span>,
+    <span class="s">"relaxing repetitive loop gameplay"</span>,  <span class="s">"power growing rapidly"</span>,
+
+    <span class="c"># ── 社交证明 ────────────────────────────────</span>
+    <span class="s">"millions of players online"</span>,         <span class="s">"five star rating review"</span>,
+    <span class="s">"real player reaction face cam"</span>,      <span class="s">"ugc authentic gameplay recording"</span>,
+
+    <span class="c"># ── CTA / 广告引导 ──────────────────────────</span>
+    <span class="s">"play now call to action button"</span>,     <span class="s">"download for free message"</span>,
+    <span class="s">"limited time offer promotion"</span>,       <span class="s">"game advertisement transition"</span>,
+
+    <span class="c"># ── 画面风格 ────────────────────────────────</span>
+    <span class="s">"bright colorful cartoon style"</span>,      <span class="s">"minimalist clean ui design"</span>,
+    <span class="s">"hyper casual low poly graphics"</span>,     <span class="s">"realistic satisfying simulation"</span>,
+]</pre>
+  </div>
+
+  <h3>切分输出格式</h3>
+  <div class="table-wrap"><table>
+    <tr><th>source_video</th><th>segment_id</th><th>start</th><th>end</th><th>dur.</th><th>primary_label</th><th>top_keywords</th><th>tier</th></tr>
+    <tr>
+      <td>casual_top_01.mp4</td><td>clip_001</td><td>0</td><td>2.1</td><td>2.1s</td>
+      <td><span class="lbl lbl-hook" style="font-size:11px">impossible_challenge</span></td>
+      <td style="font-size:11px;color:var(--text2)">impossible challenge(0.51); frustrating puzzle(0.38); surprising reveal(0.31)</td>
+      <td><span class="badge-pos">high</span></td>
+    </tr>
+    <tr>
+      <td>casual_top_01.mp4</td><td>clip_002</td><td>2.1</td><td>8.4</td><td>6.3s</td>
+      <td><span class="lbl lbl-gameplay" style="font-size:11px">one_tap_gameplay</span></td>
+      <td style="font-size:11px;color:var(--text2)">one tap gameplay(0.55); satisfying clear(0.41); loop(0.33)</td>
+      <td><span class="badge-pos">high</span></td>
+    </tr>
+    <tr>
+      <td>casual_top_01.mp4</td><td>clip_003</td><td>8.4</td><td>11.2</td><td>2.8s</td>
+      <td><span class="lbl lbl-satisfy" style="font-size:11px">satisfying_explosion</span></td>
+      <td style="font-size:11px;color:var(--text2)">colorful explosion(0.48); clean board(0.40); reward(0.35)</td>
+      <td><span class="badge-pos">high</span></td>
+    </tr>
+    <tr>
+      <td>casual_top_01.mp4</td><td>clip_004</td><td>11.2</td><td>14.0</td><td>2.8s</td>
+      <td><span class="lbl lbl-cta" style="font-size:11px">play_now_cta</span></td>
+      <td style="font-size:11px;color:var(--text2)">play now button(0.52); download free(0.44); ad transition(0.31)</td>
+      <td><span class="badge-pos">high</span></td>
+    </tr>
+  </table></div>
+</div>
+<!-- END SECTION 2 -->
+
+<!-- SECTION 3: ANALYSIS -->
+<div class="section" id="analysis">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(16,185,129,.15);color:var(--phase2)">三</div>
+    <div><h2>阶段二：数据分析层 <span style="font-size:14px;color:var(--text2);font-weight:400">Analysis</span></h2><div class="subtitle">Hook 因子分析 · 爽感结构模板 · 完播率流失定位</div></div>
+  </div>
+
+  <h3>片段级共现分析（聚焦 Hook）</h3>
+  <p>休闲品类的核心分析维度与中重度不同——<strong>把 Hook 片段（前 3s）单独拿出来分析</strong>，找出高 IPM 素材的 Hook 类型规律。</p>
+  <div class="table-wrap"><table>
+    <tr><th>primary_label</th><th>高IPM组出现率</th><th>全量出现率</th><th>提升系数</th><th>判定</th></tr>
+    <tr><td><span class="lbl lbl-hook" style="font-size:11px">impossible_challenge</span></td><td><strong style="color:var(--green)">71%</strong></td><td>28%</td><td><strong style="color:var(--green)">2.54x</strong></td><td><span class="badge-pos">强正向 Hook</span></td></tr>
+    <tr><td><span class="lbl lbl-fail" style="font-size:11px">near_miss / fail</span></td><td><strong style="color:var(--green)">58%</strong></td><td>25%</td><td><strong style="color:var(--green)">2.32x</strong></td><td><span class="badge-pos">强正向 Hook</span></td></tr>
+    <tr><td><span class="lbl lbl-satisfy" style="font-size:11px">satisfying_loop</span></td><td><strong style="color:var(--green)">64%</strong></td><td>40%</td><td><strong style="color:var(--green)">1.60x</strong></td><td><span class="badge-pos">正向因子</span></td></tr>
+    <tr><td><span class="lbl lbl-gameplay" style="font-size:11px">one_tap_gameplay</span></td><td>75%</td><td>70%</td><td>1.07x</td><td><span class="badge-neu">中性（标配）</span></td></tr>
+    <tr><td><span class="lbl lbl-social" style="font-size:11px">ugc_reaction</span></td><td>22%</td><td>48%</td><td><strong style="color:var(--red)">0.46x</strong></td><td><span class="badge-neg">弱 Hook 类型</span></td></tr>
+    <tr><td><span class="lbl lbl-cta" style="font-size:11px">ad_brand_logo</span></td><td>8%</td><td>35%</td><td><strong style="color:var(--red)">0.23x</strong></td><td><span class="badge-neg">强负向（开头避免）</span></td></tr>
+  </table></div>
+  <div class="insight-box">
+    <div class="i-title">关键洞察</div>
+    <p>开头出现「不可能的挑战」或「失败/险些失败」的素材，IPM 是均值的 2.3~2.5 倍。开头出现品牌 logo 或 UGC 反应镜头的素材显著弱于均值。</p>
+  </div>
+
+  <h3>高表现结构模板（休闲专用）</h3>
+  <div class="template-grid">
+    <div class="tmpl-card" style="border-color:rgba(245,158,11,.3)">
+      <div class="tmpl-header"><span class="tmpl-tag" style="background:rgba(245,158,11,.15);color:#fcd34d">模板 A</span><h4>挑战反转型（最通用）</h4></div>
+      <div class="tmpl-flow">
+        <span class="step">impossible_hook</span><span class="arrow">→</span>
+        <span class="step">fail_attempt</span><span class="arrow">→</span>
+        <span class="step">gameplay_show</span><span class="arrow">→</span>
+        <span class="step">satisfying_win</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">「这道题你能答对吗？」→ 错误示范 → 展示玩法 → 完美解法，制造「原来如此」的顿悟爽感</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(16,185,129,.3)">
+      <div class="tmpl-header"><span class="tmpl-tag" style="background:rgba(16,185,129,.15);color:#6ee7b7">模板 B</span><h4>爽感循环型（超休闲首选）</h4></div>
+      <div class="tmpl-flow">
+        <span class="step">satisfying_loop×1</span><span class="arrow">→</span>
+        <span class="step">escalate</span><span class="arrow">→</span>
+        <span class="step">satisfying_loop×2</span><span class="arrow">→</span>
+        <span class="step">big_win</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">3 次递进的爽感循环，每次比上一次更「爽」，最后大爆炸收尾，适合消除/切割/堆叠类游戏</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(236,72,153,.3)">
+      <div class="tmpl-header"><span class="tmpl-tag" style="background:rgba(236,72,153,.15);color:#f9a8d4">模板 C</span><h4>弱变强对比型</h4></div>
+      <div class="tmpl-flow">
+        <span class="step">weak_start</span><span class="arrow">→</span>
+        <span class="step">gameplay_grind</span><span class="arrow">→</span>
+        <span class="step">power_explosion</span><span class="arrow">→</span>
+        <span class="step">dominate</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">从弱小到无敌的成长弧线，利用「我也能做到」的心理，适合跑酷/成长/放置类</p>
+    </div>
+    <div class="tmpl-card" style="border-color:rgba(99,102,241,.3)">
+      <div class="tmpl-header"><span class="tmpl-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">模板 D</span><h4>UGC 真实感型</h4></div>
+      <div class="tmpl-flow">
+        <span class="step">player_reaction</span><span class="arrow">→</span>
+        <span class="step">raw_gameplay</span><span class="arrow">→</span>
+        <span class="step">fail_laugh</span><span class="arrow">→</span>
+        <span class="step">try_again</span><span class="arrow">→</span>
+        <span class="step">CTA</span>
+      </div>
+      <p class="tmpl-note">模拟真实玩家录屏风格，降低广告感，适合 TikTok 等原生信息流渠道</p>
+    </div>
+  </div>
+
+  <h3>完播率 × 片段位置交叉分析</h3>
+  <p>休闲素材通常时长 15~30s，用户流失集中在<strong>中段玩法展示过于重复</strong>或<strong>CTA 出现过早</strong>两个位置：</p>
+  <div class="heatmap-box">
+    <div class="hm-row">
+      <div class="hm-label">时间轴</div>
+      <div class="hm-bar" style="font-size:11px;color:var(--text2)">0s&nbsp;&nbsp;&nbsp;3s&nbsp;&nbsp;&nbsp;6s&nbsp;&nbsp;&nbsp;9s&nbsp;&nbsp;&nbsp;12s&nbsp;&nbsp;15s&nbsp;&nbsp;18s&nbsp;&nbsp;21s&nbsp;&nbsp;24s</div>
+    </div>
+    <div class="hm-row">
+      <div class="hm-label">完播率</div>
+      <div class="hm-bar">
+        <div class="hm-seg" style="width:20%;background:rgba(245,158,11,.7);border-radius:4px 0 0 4px;font-size:10px">92%</div>
+        <div class="hm-seg" style="width:25%;background:rgba(245,158,11,.5);font-size:10px">78%</div>
+        <div class="hm-seg" style="width:20%;background:rgba(239,68,68,.4);font-size:10px;color:var(--red)">52%</div>
+        <div class="hm-seg" style="width:20%;background:rgba(245,158,11,.3);font-size:10px">44%</div>
+        <div class="hm-seg" style="width:15%;background:rgba(245,158,11,.15);border-radius:0 4px 4px 0;font-size:10px">38%</div>
+      </div>
+    </div>
+    <div class="hm-row">
+      <div class="hm-label">片段标签</div>
+      <div class="hm-bar" style="gap:2px">
+        <div class="hm-seg" style="width:20%;background:rgba(245,158,11,.2);border-radius:4px;font-size:10px;color:var(--accent)">hook</div>
+        <div class="hm-seg" style="width:25%;background:rgba(16,185,129,.2);border-radius:4px;font-size:10px;color:var(--green)">gameplay</div>
+        <div class="hm-seg" style="width:20%;background:rgba(239,68,68,.2);border-radius:4px;font-size:10px;color:var(--red)">⚠️ 重复玩法</div>
+        <div class="hm-seg" style="width:20%;background:rgba(139,92,246,.2);border-radius:4px;font-size:10px;color:var(--purple)">win</div>
+        <div class="hm-seg" style="width:15%;background:rgba(99,102,241,.2);border-radius:4px;font-size:10px;color:#a5b4fc">CTA</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:12px;color:var(--red)">↑ 流失高发区（6~9s）：玩法展示循环超过 2 次开始显著流失，建议在此位置插入挑战升级或爽感爆发</p>
+  </div>
+</div>
+<!-- END SECTION 3 -->
+
+<!-- SECTION 4: PRODUCTION -->
+<div class="section" id="production">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(236,72,153,.15);color:var(--phase3)">四</div>
+    <div><h2>阶段三：创意生产层 <span style="font-size:14px;color:var(--text2);font-weight:400">Production</span></h2><div class="subtitle">Hook 素材库 · 批量变体策略 · 数据驱动 Brief · AIGC 工具</div></div>
+  </div>
+
+  <h3>建立 Hook 素材库</h3>
+  <p>休闲品类的生产重心在于<strong>维护一个持续更新的 Hook 片段库</strong>——把历史高 IPM 素材的前 3 秒统一提取、标注、归档：</p>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🎣</div><h4>挑战类 Hook</h4><p>「你能答对吗」「90% 的人都做错了」「看起来不可能」— 制造悬念和挑战欲</p></div>
+    <div class="card"><div class="card-icon">😤</div><h4>挫败类 Hook</h4><p>角色失败、险些失败、卡关 — 触发用户「我来试试」的本能</p></div>
+    <div class="card"><div class="card-icon">✨</div><h4>爽感类 Hook</h4><p>第一帧就给极致满足画面 — ASMR 切割、完美消除、粒子爆炸</p></div>
+    <div class="card"><div class="card-icon">🤯</div><h4>反转类 Hook</h4><p>出乎意料的操作结果 — 制造「等等这是怎么做到的」的好奇心</p></div>
+  </div>
+
+  <h3>数据驱动的创意 Brief</h3>
+  <div class="brief-box">
+    <div class="b-title">创意 Brief #2024-W38-Casual-US</div>
+    <div class="brief-row"><span class="brief-key">【产品】</span><span class="brief-val">XX Puzzle（消除/解谜类）</span></div>
+    <div class="brief-row"><span class="brief-key">【目标市场】</span><span class="brief-val">US / UK / CA（T1 英语市场）</span></div>
+    <div class="brief-row"><span class="brief-key">【投放渠道】</span><span class="brief-val">TikTok（主）、Meta Reels（次）、AppLovin</span></div>
+    <div class="brief-row"><span class="brief-key">【创意目标】</span><span class="brief-val">提升 IPM（当前基准 6.2，目标 9.0+）</span></div>
+    <div class="brief-section">
+      <div class="brief-section-title">【数据洞察】</div>
+      <ul>
+        <li>高 IPM 素材 71% 以「impossible_challenge」开头，提升系数 2.54x</li>
+        <li>6~9s 流失最严重，对应「重复玩法展示」片段，需插入升级或爽感</li>
+        <li>竞品近期大量使用「爽感循环型」结构（模板 B）</li>
+        <li>TikTok 渠道 UGC 风格素材 CPM 低 30%，但 CVR 接近精品素材</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【创意方向】</div>
+      <ul>
+        <li>主方向：挑战反转型（模板 A），前 3s 用「不可能的谜题」做 Hook</li>
+        <li>副方向：爽感循环型（模板 B），3 次递进满足感，适合 TikTok</li>
+        <li>避免：开头出现品牌 logo、UGC 反应镜头作为首帧</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【素材结构】</div>
+      <ul>
+        <li>时长：15~25 秒（TikTok）/ 20~30 秒（Meta）</li>
+        <li>节奏：[Hook 3s] → [玩法展示 6-10s] → [挑战升级/爽感爆发 3-5s] → [CTA 3s]</li>
+        <li>必含元素：强 Hook、爽感爆发、play_now_cta</li>
+        <li>配乐：前 2s 必须有强音效，配合 Hook 视觉冲击</li>
+      </ul>
+    </div>
+    <div class="brief-section">
+      <div class="brief-section-title">【本周变体计划（目标 20 条）】</div>
+      <ul>
+        <li>Hook 变体 × 4：挑战 / 失败 / 爽感 / 反转各一条</li>
+        <li>玩法展示变体 × 4：不同关卡难度/不同玩法镜头</li>
+        <li>结构模板变体 × 2：模板 A vs 模板 B</li>
+        <li>渠道适配变体 × 4：TikTok 竖版 vs Meta 方版</li>
+        <li>UGC 风格变体 × 3：模拟真实录屏感</li>
+        <li>CTA 变体 × 3：文案/按钮/时机</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>批量变体生成（单变量替换）</h3>
+  <p>休闲品类变体量大，核心策略是<strong>固定其他元素，只换 Hook</strong>——成本最低、归因最清晰：</p>
+  <div class="variant-box">
+    <div class="variant-row"><div class="v-label">基础素材</div><div class="v-slots"><div class="v-slot active">Hook A</div><span>→</span><div class="v-slot active">玩法展示</div><span>→</span><div class="v-slot active">爽感爆发</div><span>→</span><div class="v-slot active">CTA</div></div></div>
+    <div class="variant-row"><div class="v-label">Hook 变体1</div><div class="v-slots"><div class="v-slot changed">挑战 Hook</div><span>→</span><div class="v-slot neutral">玩法展示</div><span>→</span><div class="v-slot neutral">爽感爆发</div><span>→</span><div class="v-slot neutral">CTA</div><div class="v-note">← 只换开头</div></div></div>
+    <div class="variant-row"><div class="v-label">Hook 变体2</div><div class="v-slots"><div class="v-slot changed">失败 Hook</div><span>→</span><div class="v-slot neutral">玩法展示</div><span>→</span><div class="v-slot neutral">爽感爆发</div><span>→</span><div class="v-slot neutral">CTA</div><div class="v-note">← 只换开头</div></div></div>
+    <div class="variant-row"><div class="v-label">Hook 变体3</div><div class="v-slots"><div class="v-slot changed">爽感 Hook</div><span>→</span><div class="v-slot neutral">玩法展示</div><span>→</span><div class="v-slot neutral">爽感爆发</div><span>→</span><div class="v-slot neutral">CTA</div><div class="v-note">← 只换开头</div></div></div>
+    <div class="variant-row"><div class="v-label">中段变体</div><div class="v-slots"><div class="v-slot neutral">Hook A</div><span>→</span><div class="v-slot changed">玩法升级版</div><span>→</span><div class="v-slot neutral">爽感爆发</div><span>→</span><div class="v-slot neutral">CTA</div><div class="v-note">← 换中段</div></div></div>
+  </div>
+
+  <h3>AIGC 辅助工具（休闲专用）</h3>
+  <div class="tools-grid">
+    <div class="tool-item"><div class="t-cat">Hook 脚本</div><div class="t-name">GPT-4 / Claude</div><div class="t-desc">批量生成「挑战类」Hook 文案，输出 20 条备选</div></div>
+    <div class="tool-item"><div class="t-cat">画面生成</div><div class="t-name">Midjourney / SD</div><div class="t-desc">生成超休闲风格关卡截图、角色皮肤展示</div></div>
+    <div class="tool-item"><div class="t-cat">视频生成</div><div class="t-name">Runway / Kling</div><div class="t-desc">生成爽感特效片段（粒子爆炸、消除动画）</div></div>
+    <div class="tool-item"><div class="t-cat">字幕动效</div><div class="t-name">CapCut / Canva</div><div class="t-desc">批量添加 Hook 字幕、表情包叠加、进度条</div></div>
+    <div class="tool-item"><div class="t-cat">音效/配乐</div><div class="t-name">Suno / Epidemicsound</div><div class="t-desc">按情绪匹配 BGM，前 2s 加强音效 Hook</div></div>
+    <div class="tool-item"><div class="t-cat">UGC 模拟</div><div class="t-name">HeyGen / Captions</div><div class="t-desc">生成真人出镜反应视频，提升原生感</div></div>
+  </div>
+</div>
+<!-- END SECTION 4 -->
+
+<!-- SECTION 5: VALIDATION -->
+<div class="section" id="validation">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(99,102,241,.15);color:var(--phase4)">五</div>
+    <div><h2>阶段四：验证与迭代层 <span style="font-size:14px;color:var(--text2);font-weight:400">Validation</span></h2><div class="subtitle">高频 A/B 测试 · 快速淘汰机制 · 爆款复制流程</div></div>
+  </div>
+
+  <h3>休闲品类 A/B 测试原则</h3>
+  <div class="insight-box">
+    <div class="i-title">与中重度的核心差异</div>
+    <p>中重度追求「少而精」的测试，休闲品类追求「快而多」。每周上线 15~30 条变体，48 小时内看 IPM 初步结果，快速砍掉尾部，留下 Top 20% 继续迭代。</p>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>测试类型</th><th>方法</th><th>判定时间</th><th>目标指标</th></tr>
+    <tr><td><strong>Hook 竞速测试</strong></td><td>同一素材换 4 种 Hook，其余完全一致</td><td><strong style="color:var(--green)">48 小时</strong></td><td>3s 播放率 / IPM</td></tr>
+    <tr><td><strong>结构模板测试</strong></td><td>模板 A vs 模板 B vs 模板 C</td><td>72 小时</td><td>IPM / 完播率</td></tr>
+    <tr><td><strong>时长测试</strong></td><td>15s vs 20s vs 30s 同内容</td><td>72 小时</td><td>完播率 / CVR</td></tr>
+    <tr><td><strong>渠道适配测试</strong></td><td>竖版 9:16 vs 方版 1:1 vs 横版 16:9</td><td>48 小时</td><td>CTR / CPI</td></tr>
+    <tr><td><strong>音效 Hook 测试</strong></td><td>有强音效开头 vs 无音效</td><td>48 小时</td><td>3s 播放率</td></tr>
+  </table></div>
+
+  <h3>快速淘汰 + 爆款复制机制</h3>
+  <div class="matrix">
+    <div class="matrix-item" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)">
+      <div class="m-header"><span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">IPM 高</span><span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">CPI 低</span></div>
+      <p><strong style="color:var(--green)">立即放量</strong>，提取 Hook + 结构作为「爆款模板」，围绕此结构生产 5~10 条同类变体</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.3)">
+      <div class="m-header"><span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">IPM 高</span><span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">CPI 高</span></div>
+      <p>素材吸引人但用户质量差，<strong style="color:var(--yellow)">检查中段玩法展示</strong>是否真实反映游戏体验</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.3)">
+      <div class="m-header"><span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">IPM 低</span><span class="m-badge" style="background:rgba(16,185,129,.2);color:var(--green)">3s率 高</span></div>
+      <p>Hook 有效但流失快，<strong style="color:var(--blue)">检查 3~6s 的玩法展示</strong>，可能太复杂或太无聊</p>
+    </div>
+    <div class="matrix-item" style="background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.3)">
+      <div class="m-header"><span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">IPM 低</span><span class="m-badge" style="background:rgba(239,68,68,.2);color:var(--red)">3s率 低</span></div>
+      <p><strong style="color:var(--red)">48小时内下架</strong>，提取 Hook 类型记录为负向因子，不再使用此类开头</p>
+    </div>
+  </div>
+
+  <h3>数据回收指标（休闲专用优先级）</h3>
+  <div class="table-wrap"><table>
+    <tr><th>优先级</th><th>指标</th><th>采集来源</th><th>用途</th></tr>
+    <tr><td><strong style="color:var(--accent)">P0</strong></td><td><strong>IPM（每千次展示安装量）</strong></td><td>投放后台</td><td>核心综合指标，首要优化目标</td></tr>
+    <tr><td><strong style="color:var(--accent)">P0</strong></td><td><strong>3s / 首帧播放率</strong></td><td>平台分析工具</td><td>Hook 效果评估，最快反馈指标</td></tr>
+    <tr><td><strong style="color:var(--green)">P1</strong></td><td>完播率曲线</td><td>平台分析工具</td><td>精确定位流失帧，指导中段优化</td></tr>
+    <tr><td><strong style="color:var(--green)">P1</strong></td><td>CPI / CPA</td><td>投放后台</td><td>成本效率把控</td></tr>
+    <tr><td><strong style="color:var(--text2)">P2</strong></td><td>D1 留存</td><td>归因工具</td><td>验证素材吸引的用户质量</td></tr>
+    <tr><td><strong style="color:var(--text2)">P2</strong></td><td>CTR</td><td>投放后台</td><td>参考指标，不作为主要优化目标</td></tr>
+  </table></div>
+</div>
+
+<!-- SECTION 6: ROADMAP -->
+<div class="section" id="roadmap">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(236,72,153,.15);color:var(--pink)">六</div>
+    <div><h2>落地路线图</h2><div class="subtitle">分阶段实施 · 工具清单 · 周产量目标</div></div>
+  </div>
+  <h3>分阶段实施计划</h3>
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(245,158,11,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase1);flex-shrink:0"></div>
+      <h4>Phase 0 · 基础建设</h4><span>第 1~2 周</span>
+    </div>
+    <div class="ph-body"><ul class="checklist">
+      <li>建立素材库，梳理历史素材并按 IPM 分级</li>
+      <li>部署 CLIP 模型，按休闲参数完成试切分（5 条素材验证）</li>
+      <li>搭建 Hook 素材库初版（从高 IPM 素材提取前 3s 片段）</li>
+      <li>建立变体命名与管理规范（便于后续批量测试追踪）</li>
+    </ul></div>
+  </div>
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(16,185,129,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase2);flex-shrink:0"></div>
+      <h4>Phase 1 · 分析与模板建立</h4><span>第 3~4 周</span>
+    </div>
+    <div class="ph-body"><ul class="checklist">
+      <li>完成全量素材切分与标注，建立片段数据库</li>
+      <li>输出第一版「Hook 因子表」（各类 Hook 的 IPM 提升系数）</li>
+      <li>确定本品类 2~3 个高表现结构模板</li>
+      <li>产出首份数据驱动 Brief，指导当周变体生产</li>
+    </ul></div>
+  </div>
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(236,72,153,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase3);flex-shrink:0"></div>
+      <h4>Phase 2 · 高频生产流程建立</h4><span>第 5~8 周</span>
+    </div>
+    <div class="ph-body"><ul class="checklist">
+      <li>实现「Brief → 变体列表 → 批量生产」的标准化流程</li>
+      <li>引入 AIGC 工具（CapCut/HeyGen）实现部分变体自动生成</li>
+      <li>建立 48 小时快速淘汰 + 爆款复制的测试节奏</li>
+      <li>周产量目标：15~20 条变体</li>
+    </ul></div>
+  </div>
+  <div class="phase-block">
+    <div class="ph-header" style="background:rgba(99,102,241,.08);border-bottom:1px solid var(--border)">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--phase4);flex-shrink:0"></div>
+      <h4>Phase 3 · 闭环自动化</h4><span>持续迭代</span>
+    </div>
+    <div class="ph-body"><ul class="checklist">
+      <li>建立投放数据自动同步 → 片段表现更新的 Pipeline</li>
+      <li>Hook 库持续扩充，保持 50+ 个可用 Hook 片段备选</li>
+      <li>周产量目标提升至 30~50 条（含 AIGC 自动生成变体）</li>
+      <li>按渠道、地区分层建立各自的 Hook 因子库</li>
+    </ul></div>
+  </div>
+
+  <h3>所需工具清单</h3>
+  <div class="tools-grid">
+    <div class="tool-item"><div class="t-cat">模型</div><div class="t-name">CLIP (ViT-L/14)</div><div class="t-desc">视频帧语义编码，休闲素材需 8fps+</div></div>
+    <div class="tool-item"><div class="t-cat">视频处理</div><div class="t-name">FFmpeg / MoviePy</div><div class="t-desc">高频切分、帧抽样、批量拼接</div></div>
+    <div class="tool-item"><div class="t-cat">剪辑/变体</div><div class="t-name">CapCut / Premiere</div><div class="t-desc">批量变体生成，字幕动效叠加</div></div>
+    <div class="tool-item"><div class="t-cat">UGC 模拟</div><div class="t-name">HeyGen / Captions</div><div class="t-desc">AI 真人出镜，降低广告感</div></div>
+    <div class="tool-item"><div class="t-cat">竞品采集</div><div class="t-name">TikTok Creative Center</div><div class="t-desc">免费查看同品类 Top 广告素材</div></div>
+    <div class="tool-item"><div class="t-cat">数据归因</div><div class="t-name">Appsflyer / Adjust</div><div class="t-desc">安装归因 + D1 留存数据回收</div></div>
+    <div class="tool-item"><div class="t-cat">投放后台</div><div class="t-name">TikTok Ads / Meta / AppLovin</div><div class="t-desc">IPM / 3s率 / 完播率数据采集</div></div>
+    <div class="tool-item"><div class="t-cat">数据处理</div><div class="t-name">Python / Google Sheets</div><div class="t-desc">共现分析、Hook 因子表维护</div></div>
+  </div>
+</div>
+
+<!-- SECTION 7: NOTES -->
+<div class="section" id="notes">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--yellow)">七</div>
+    <div><h2>关键注意事项</h2><div class="subtitle">休闲品类特有风险 · 方法论边界</div></div>
+  </div>
+  <div class="caution-list">
+    <div class="caution-item warn"><div class="ci-icon">⚠️</div><div><h4>误导性 Hook 会损害留存</h4><p>高 IPM 的挑战类 Hook 如果与真实游戏体验严重不符，会导致 D1 留存断崖。Hook 强度和游戏体验需匹配，否则 CPI 虽低但 LTV 很差。</p></div></div>
+    <div class="caution-item warn"><div class="ci-icon">🔁</div><div><h4>爆款素材的生命周期很短</h4><p>休闲广告素材的疲劳期通常在 2~4 周，需持续补充新变体。不能靠一条爆款躺赢，要建立「发现爆款 → 快速复制 → 持续迭代」的机制。</p></div></div>
+    <div class="caution-item info"><div class="ci-icon">📊</div><div><h4>小样本结论需谨慎</h4><p>超休闲素材量大，48 小时内如果展示量不足 3000 次，IPM 数据不稳定，不要过早下结论砍素材或放量。</p></div></div>
+    <div class="caution-item info"><div class="ci-icon">🌍</div><div><h4>渠道和地区差异显著</h4><p>同一素材在 TikTok 和 Meta 表现可能完全不同；T1 英语市场和东南亚市场的 Hook 偏好也有明显差异。建议分渠道、分地区建立独立的因子库。</p></div></div>
+    <div class="caution-item info"><div class="ci-icon">🤖</div><div><h4>AI 标注在休闲素材上的局限</h4><p>超休闲游戏画面风格极简，CLIP 模型对「爽感」「挫败感」等情绪类标签识别能力较弱，置信度分数普遍偏低（0.25~0.40）。需加强人工抽检比例，建议 20%+ 的片段做人工复核。</p></div></div>
+  </div>
+</div>
+
+<!-- SECTION 8: SUMMARY -->
+<div class="section" id="summary" style="border-bottom:none">
+  <div class="section-header">
+    <div class="phase-badge" style="background:rgba(245,158,11,.15);color:var(--accent)">八</div>
+    <div><h2>总结</h2><div class="subtitle">完整闭环 · 核心价值</div></div>
+  </div>
+  <p>本方案针对休闲 / 超休闲手游的高频测试特性，将 AI 语义分割方法论与批量变体生产流程深度融合：</p>
+  <div class="summary-flow">
+    <div class="sf-item"><div class="sf-line"><div class="sf-dot" style="background:var(--phase1)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase1),var(--phase2))"></div></div><div class="sf-content"><h4>素材拆解</h4><p>高频切分（8~10fps）+ 情绪导向标签体系，把每条素材精确分解到 Hook / 玩法 / 爽感 / CTA 四个功能片段</p></div></div>
+    <div class="sf-item"><div class="sf-line"><div class="sf-dot" style="background:var(--phase2)"></div><div class="sf-bar" style="background:linear-gradient(var(--phase2),var(--phase3))"></div></div><di放大</p></div></div>
+    <div class="sf-item"><div class="sf-line"><div class="sf-dot" style="background:var(--accent)"></div></div><div class="sf-content"><h4>Hook 库沉淀</h4><p>持续积累各渠道、各地区的高效 Hook 类型，形成团队可复用的创意弹药库</p></div></div>
+  </div>
+  <div style="margin-top:32px;padding:24px 28px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:12px">
+    <p style="font-size:16px;font-weight:700;color:var(--text);margin:0;line-height:1.6">核心价值：用 AI 把「哪个 Hook 最有效」从玄学变成数据，让每周的变体生产有方向、可归因、可复制。</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="padding:24px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+  <div style="font-size:12px;color:var(--text2)">AI 驱动的海外投放创意生产方案 · 休闲 / 超休闲手游版</div>
+  <div style="font-size:12px;color:var(--text2)">基于 AI 语义分割方法论 · 2024</div>
+</div>
+
+</div><!-- end #main -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('#sidebar nav a').forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`#sidebar nav a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
+
+
+</body>
+</html>
